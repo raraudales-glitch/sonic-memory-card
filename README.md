@@ -7,7 +7,7 @@
 **Repositorio:** https://github.com/raraudales-glitch/sonic-memory-card  
 **Juego público:** https://159-54-142-136.sslip.io/
 
-> **Estado del proyecto (noviembre de 2026):** aplicación desarrollada y publicada en Oracle Cloud con Django, PostgreSQL, Gunicorn, Caddy y HTTPS. El juego dispone de usuarios, partidas, resultados, clasificación y TOP 5 semanal. En Oracle se ejecutaron 46 pruebas: **44 aprobadas, 0 fallidas y 2 omitidas** porque las pruebas de navegador requieren Chromium. En una instalación local con Chromium la suite actual ejecutó **53 pruebas, todas aprobadas**, incluidas las de pantalla táctil. También documentamos capturas del juego, la verificación del TOP 5 por nivel, una restauración de respaldo, una prueba de carga moderada y un fallo controlado (ver [sección 11](#11-evidencias)). Continúan pendientes las evidencias de recursos del servidor Oracle, la organización de M1–M6 y C01–C17 y la mejora de la animación inicial de previsualización.
+> **Estado del proyecto (noviembre de 2026):** aplicación desarrollada y publicada en Oracle Cloud con Django, PostgreSQL, Gunicorn, Caddy y HTTPS. El juego dispone de usuarios, partidas, resultados, clasificación y TOP 5 semanal. En Oracle se ejecutaron 46 pruebas: **44 aprobadas, 0 fallidas y 2 omitidas** porque las pruebas de navegador requieren Chromium. En una instalación local con Chromium la suite actual ejecutó **53 pruebas, todas aprobadas**, incluidas las de pantalla táctil. También documentamos capturas del juego, la verificación del TOP 5 por nivel, una restauración de respaldo, una prueba de carga moderada y un fallo controlado (ver [sección 11](#11-evidencias)). El **28 de noviembre de 2026** se ejecutaron y organizaron los casos **M1–M6 y C01–C17** en [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md) y las evidencias de arquitectura, recursos y carga en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md). Quedan pendientes las salidas de hardware y `docker stats` del servidor Oracle, la copia externa por `scp` de C17 y la mejora de la animación inicial de previsualización.
 
 ## 1. Descripción
 
@@ -249,12 +249,16 @@ sonic-memory-card/
 │   ├── test_rutas_obligatorias.py
 │   └── test_tablero_tactil.py
 ├── docs/evidencias/
+│   ├── MATRIZ-PRUEBAS.md
+│   ├── EVIDENCIAS-ARQUITECTURA-RECURSOS.md
 │   ├── capturas/
 │   └── registros/
 ├── scripts/
 │   ├── recolectar_evidencias_oracle.sh
 │   ├── casos_m1_m6.py
+│   ├── qa_http_evidencias.py
 │   ├── prueba_carga.py
+│   ├── prueba_carga_clasificacion.py
 │   └── capturas_evidencias.py
 ├── Dockerfile
 ├── docker-compose.yml
@@ -358,7 +362,7 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 - [x] Construir y publicar actualizaciones del contenedor web sin borrar volúmenes de la base.
 - [x] Crear un respaldo de PostgreSQL y comprobar que el archivo de respaldo es legible.
 - [x] Demostrar y documentar una restauración real del respaldo en una base separada (instalación local; ver [registro](docs/evidencias/registros/respaldo-restauracion.txt)).
-- [ ] Conservar una copia externa verificada del respaldo, si aún no se ha realizado.
+- [ ] Conservar una copia externa verificada del respaldo; la subprueba `scp` de C17 quedó `REQUIERE_HOST` porque esta sesión no tiene SSH al servidor (ver [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md)).
 
 ### Calidad, evidencias y entregables
 
@@ -369,9 +373,9 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 - [x] Documentar la URL pública del videojuego.
 - [x] Incorporar capturas de pantalla de todas las vistas del juego, en computadora y teléfono.
 - [x] Ejecutar y documentar los casos M1–M6 del Memory Game, con su relación con cada equipo (ver [sección 11.7](#117-casos-de-prueba-m1m6-del-memory-game-y-relación-con-cada-equipo)).
-- [ ] Completar y organizar las evidencias de los casos comunes C01–C17.
+- [x] Completar y organizar las evidencias de los casos comunes C01–C17 (ver [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md): 24 aprobadas, 0 fallidas y 1 subprueba `scp` pendiente de host).
 - [ ] Agregar una prueba unitaria propia para M2 (carta ya emparejada).
-- [ ] Consolidar evidencias de CPU, memoria, disco, kernel, redes, volúmenes y `docker stats` en Oracle (script listo: `scripts/recolectar_evidencias_oracle.sh`).
+- [ ] Consolidar las salidas de CPU, memoria, disco, kernel, redes, volúmenes y `docker stats` en el host Oracle; las salidas locales ya están en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md) (script listo: `scripts/recolectar_evidencias_oracle.sh`).
 - [x] Documentar la prueba de carga moderada y un fallo controlado.
 - [x] Demostrar la restauración desde un respaldo sin afectar datos reales.
 - [ ] Revisar y entregar el informe técnico final y la bitácora de uso de IA.
@@ -383,6 +387,12 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 ## 11. Evidencias
 
 Todas las evidencias están en [`docs/evidencias/`](docs/evidencias/). Las capturas y registros de esta sección se generaron el **26 de noviembre de 2026** en una **instalación local** con el mismo código del repositorio (Django + Gunicorn + PostgreSQL 16) y cuentas de prueba (`sonic_tester`, `tails_tester`, `amy_tester`) que no existen en el servidor público. Las evidencias propias del servidor Oracle se recolectan con [`scripts/recolectar_evidencias_oracle.sh`](scripts/recolectar_evidencias_oracle.sh).
+
+El **28 de noviembre de 2026** se añadieron la matriz completa de casos y las evidencias técnicas:
+
+- [`docs/evidencias/MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md): M1–M6 y C01–C17 con procedimiento, resultado esperado, resultado obtenido, estado y corrección.
+- [`docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md): Tabla 7.1, kernel compartido, redes, volúmenes, cgroups, prueba de carga `-c 10` vs `-c 20` y suite automatizada.
+- Nuevas capturas PNG: `tablero_4x4.png`, `tablero_4x5.png`, `tablero_6x6.png`, `tablero_movil_360.png`, `M3_network_sin_orden.png`, `M3_estado_endpoint.png`, `C12_panel_audio.png` y `C13_movil_360_menu.png`.
 
 ### 11.1. Acceso y menú principal
 
@@ -435,13 +445,23 @@ Tres jugadores completaron una partida oficial en cada nivel con distinta cantid
 | Prueba de carga moderada | 1000 solicitudes con 25 concurrentes: 100 % HTTP 200, p95 ≈ 38 ms | [prueba-carga.txt](docs/evidencias/registros/prueba-carga.txt) |
 | Fallo controlado | Con PostgreSQL detenido, `/salud/` responde HTTP 503; al reiniciarlo vuelve a HTTP 200 sin perder partidas | [fallo-controlado.txt](docs/evidencias/registros/fallo-controlado.txt) |
 | Casos M1–M6 | Los seis cumplen | [casos-m1-m6.txt](docs/evidencias/registros/casos-m1-m6.txt) |
+| Matriz M1–M6 y C01–C17 (28 nov 2026) | 24 aprobadas, 0 fallidas y 1 subprueba `scp` en `REQUIERE_HOST` | [MATRIZ-PRUEBAS.md](docs/evidencias/MATRIZ-PRUEBAS.md) |
+| Arquitectura y recursos (28 nov 2026) | `x86_64`, 4 vCPU, kernel 7.3.5 compartido, redes `frontend`/`backend`, límites 1,0/0,5 CPU y 512/128 MiB | [EVIDENCIAS-ARQUITECTURA-RECURSOS.md](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md) · [salida cruda](docs/evidencias/registros/arquitectura_recursos_2026-11-28.txt) |
+| Prueba de carga local con cgroups (28 nov 2026) | 1800 solicitudes, 100 % HTTP 200; ~60 req/s; latencia media 165 ms → 324 ms; web al 100 % de 1 CPU y db al 100 % de 0,5 CPU | [prueba_carga_2026-11-28.txt](docs/evidencias/registros/prueba_carga_2026-11-28.txt) · [docker_stats_carga.txt](docs/evidencias/registros/docker_stats_carga.txt) |
+| Carga pública con `ab` (28 nov 2026) | 3 × 300 con `-c 10` y 3 × 300 con `-c 20`; 0 fallidas; 17,05 vs 30,05 req/s; tiempo medio 586 vs 665 ms | [ab_publico_2026-11-28.txt](docs/evidencias/registros/ab_publico_2026-11-28.txt) · [docker_stats_ab_publico.txt](docs/evidencias/registros/docker_stats_ab_publico.txt) |
+| Suite en contenedor (28 nov 2026) | `Ran 53 tests` · `OK (skipped=4)`; las 4 omitidas son de navegador/táctil sin `CHROMIUM_BIN` | [pruebas-automatizadas_2026-11-28.txt](docs/evidencias/registros/pruebas-automatizadas_2026-11-28.txt) |
+| Persistencia tras `down`/`up -d` (C15) | Volúmenes conservados; usuarios 15, personajes 18, partidas 106 y movimientos 677 antes y después | [persistencia_c15_2026-11-28.txt](docs/evidencias/registros/persistencia_c15_2026-11-28.txt) |
+| HTTPS público (C16) | HTTP 308 → HTTPS; certificado Let's Encrypt válido; `/salud/` HTTP 200 | [https_c16_2026-11-28.txt](docs/evidencias/registros/https_c16_2026-11-28.txt) |
+| Login público (C02) | Login 200, `/jugar/` 200, `/perfil/` 200, logout 200 y redirección posterior al login | [c02_publico_2026-11-28.json](docs/evidencias/registros/c02_publico_2026-11-28.json) |
+| Respaldo y restauración (C17) | `pg_dump -Fc` de 83 KiB; marca borrada y recuperada en `sonic_restaurada_qa` con `pg_restore --clean --if-exists` | [respaldo_restauracion_c17_2026-11-28.txt](docs/evidencias/registros/respaldo_restauracion_c17_2026-11-28.txt) |
+| Casos C09, C12, C13, C15, C16 y C17 | Recarga sin reiniciar tiempo, audio persistente, 360 px sin scroll horizontal, persistencia y respaldo | [casos_extra_2026-11-28.txt](docs/evidencias/registros/casos_extra_2026-11-28.txt) |
 | Recursos del servidor Oracle | Pendiente de ejecutar en el servidor | `scripts/recolectar_evidencias_oracle.sh` |
 
 Los resultados de carga son de la instalación local y no representan la capacidad de la máquina de Oracle. Para repetir la prueba contra otro servidor: `python scripts/prueba_carga.py https://<servidor> 300 10`.
 
 ### 11.7. Casos de prueba M1–M6 del Memory Game y relación con cada equipo
 
-La guía (sección 5.1, *Validaciones y casos de prueba del juego*) define seis casos propios del Memory Game. Los ejecutamos por HTTP contra el juego con [`scripts/casos_m1_m6.py`](scripts/casos_m1_m6.py), y las respuestas reales quedaron en [`casos-m1-m6.txt`](docs/evidencias/registros/casos-m1-m6.txt). **Los seis casos cumplen.**
+La guía (sección 5.1, *Validaciones y casos de prueba del juego*) define seis casos propios del Memory Game. Los ejecutamos por HTTP contra el juego con [`scripts/casos_m1_m6.py`](scripts/casos_m1_m6.py), y las respuestas reales quedaron en [`casos-m1-m6.txt`](docs/evidencias/registros/casos-m1-m6.txt). **Los seis casos cumplen.** La ejecución actualizada del 28 de noviembre, junto con C01–C17, está en [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md).
 
 | ID | Caso | Resultado esperado (guía) | Resultado obtenido | Prueba automatizada |
 |---|---|---|---|---|
@@ -470,6 +490,24 @@ Usamos los cinco roles de la guía (sección 2.1). Aunque cada equipo tiene una 
 | **M4** Fallos + 1 | Cierra la partida en PERDIDA con puntaje 0 y responde 409 a toda acción posterior | Muestra «Se acabaron los intentos», el contador en rojo y el sonido de derrota | La partida perdida queda guardada en el volumen persistente de PostgreSQL | Fuerza 23 fallos en Difícil y registra el 409 | Confirma que el límite por nivel coincide con la tabla de la guía |
 | **M5** Victoria | Calcula el puntaje solo en el servidor y lo guarda una única vez | Muestra «¡GANASTE!» con fallos y puntaje, y enlaza al resultado | La victoria alimenta el TOP 5 semanal guardado en la base del servidor | Compara el puntaje con el cálculo manual de la fórmula | Usa el caso en la demostración de la defensa |
 | **M6** Tiempo agotado | El tiempo oficial se mide con la hora del servidor (`inicio_servidor`), no con el reloj del navegador | El temporizador llega a 0 s, parpadea y muestra «Se acabó el tiempo» | Docker y la VM mantienen la hora del servidor; un reinicio no regala tiempo | Deja correr 150 s sin jugar y verifica TIEMPO_AGOTADO y puntaje 0 en PostgreSQL | Verifica que recargar la página no reinicie el tiempo (relación con C09) |
+
+### 11.8. Evidencias del 28 de noviembre de 2026
+
+Capturas generadas con Playwright contra la instalación local (1280 × 720 de escritorio y 360 px de ancho en móvil). Los tres tableros se capturaron después de la vista previa correspondiente; el de 6 × 6 no tiene vista previa.
+
+| Fácil 4 × 4 | Normal 4 × 5 | Difícil 6 × 6 |
+|---|---|---|
+| ![Tablero 4x4](docs/evidencias/capturas/tablero_4x4.png) | ![Tablero 4x5](docs/evidencias/capturas/tablero_4x5.png) | ![Tablero 6x6](docs/evidencias/capturas/tablero_6x6.png) |
+
+| Móvil 360 px (tablero 6 × 6) | Panel de opciones a 360 px | Panel de audio (C12) |
+|---|---|---|
+| <img src="docs/evidencias/capturas/tablero_movil_360.png" width="260" alt="Tablero 6x6 a 360 px"> | <img src="docs/evidencias/capturas/C13_movil_360_menu.png" width="260" alt="Panel de opciones a 360 px"> | ![Panel de audio](docs/evidencias/capturas/C12_panel_audio.png) |
+
+**M3 — la red no recibe el orden completo.** La imagen resume los tres payloads reales y las comprobaciones automáticas: `POST /partidas/nueva/` solo entrega metadatos, `/estado/` solo las cartas visibles/emparejadas y `/accion/` solo la carta volteada; el arreglo `orden` no aparece. La captura sin formato del endpoint se conserva en [`M3_estado_endpoint.png`](docs/evidencias/capturas/M3_estado_endpoint.png) y los cuerpos completos en [`m3_payloads_2026-11-28.json`](docs/evidencias/registros/m3_payloads_2026-11-28.json).
+
+![M3 red sin orden](docs/evidencias/capturas/M3_network_sin_orden.png)
+
+**Resumen de la ejecución.** 24 casos aprobados, 0 fallidos y 1 subprueba `REQUIERE_HOST` (copia `scp` de C17). Las pruebas destructivas C15 y C17 se hicieron en local para no alterar Oracle; C02 (login/logout) y C16 (HTTPS y salud) se verificaron contra el sitio público. El detalle completo, con procedimiento y resultado de cada caso, está en [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md). La explicación de CPU, memoria, kernel, redes, volúmenes, cgroups y carga está en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md).
 
 ## 12. Administración y actualizaciones de Oracle Cloud
 

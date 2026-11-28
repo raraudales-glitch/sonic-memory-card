@@ -1,0 +1,82 @@
+# Casos C09, C12, C13, C15, C16 y C17 — ejecución del 2026-11-28
+# Entorno: instalación local Docker (http://localhost:8081) y sitio público HTTPS.
+
+## C09 — Recarga y cierre/reapertura de pestaña
+Partida Fácil creada para el usuario qa.visual.1795891443@example.test:
+  id = e8f05f97-860a-48f0-941d-45aebfb47674
+  Partidas del usuario antes de crearla: 5
+  Tras la carga inicial:          EN_CURSO, tiempo_restante = 142 s, secuencia = 0
+  Tras recargar la misma URL:     EN_CURSO, tiempo_restante = 135 s, secuencia = 0
+  Tras ir a /jugar/ y reabrir:    EN_CURSO, tiempo_restante = 131 s, secuencia = 0
+  URL en las tres comprobaciones: /partidas/e8f05f97-860a-48f0-941d-45aebfb47674/
+  Partidas del usuario después:   6 (se creó exactamente una, no se duplicó al recargar)
+Veredicto: APROBADA. El estado y el identificador se conservan; el tiempo sigue descontando
+desde la hora del servidor y no se reinicia.
+
+## C09-b — Cierre y reapertura real de pestaña
+Partida Fácil creada para el mismo usuario:
+  id = ac99c8c4-b6df-42ba-a746-4b81e60c74ef
+  Pestaña original tras 2 s:                  EN_CURSO, tiempo_restante = 144 s
+  Nueva pestaña con la misma URL tras 2 s:    EN_CURSO, tiempo_restante = 141 s,
+                                              misma partida y localStorage música = 30
+  Se cierra la pestaña original; 3 s después la pestaña nueva sigue en la misma URL:
+                                              EN_CURSO, tiempo_restante = 133 s
+  En PostgreSQL la partida ac99… existe una sola vez y no hay partidas posteriores del usuario.
+Veredicto: APROBADA. Cerrar y reabrir la pestaña no reinicia el tiempo ni duplica la partida.
+
+## C12 — Controles de audio
+Controles localizados en el panel «Sonido»: #sonic-barra-musica, #sonic-barra-efectos,
+#sonic-mute-musica, #sonic-mute-efectos, #preferencia-giros.
+Ajuste realizado: música = 30 %, efectos = 45 %, silenciar música = activado.
+  Etiqueta música: «Silenciada»; etiqueta efectos: «45%»; aria-pressed música: true.
+  localStorage: sonic_panel_musica_vol=30, sonic_panel_efectos_vol=45,
+                sonic_panel_musica_mute=1, sonic_panel_efectos_mute=0,
+                sonic_silencio=0, sonic_volumen=0, sonic_volumen_efectos=45.
+Tras recargar la página y abrir el panel:
+  sliders 30 / 45, texto «Silenciada» / «45%», aria-pressed true / false, mismos valores en localStorage.
+Reproducción solo tras interacción:
+  La consola registró «Audio bloqueado: play() failed because the user didn't interact with the document first»
+  (estado_y_audio.js) antes de cualquier gesto.
+  Con un interceptor sobre HTMLMediaElement.play: 0 llamadas tras la carga; al pulsar «Silenciar»
+  no hubo llamadas; al pulsar «Activar sonido» se llamó y reprodujo partida.mp3 sin error.
+Captura: capturas/C12_panel_audio.png
+Veredicto: APROBADA.
+
+## C13 — Interfaz adaptable
+Escritorio 1280 px: innerWidth = 1280, documentElement.scrollWidth = 1280, body.scrollWidth = 1280.
+Móvil 360 px:      innerWidth = 360, documentElement.scrollWidth = 360.
+Panel de opciones a 360 px: left = 12, right = 342, ancho = 330 (cabe completo).
+Tablero 6×6 a 360 px: 36 cartas, columnas de ~50.66 px, sin desplazamiento horizontal.
+Capturas: capturas/tablero_movil_360.png y capturas/C13_movil_360_menu.png
+Veredicto: APROBADA.
+
+## C15 — Persistencia tras docker compose down / up -d
+Registro completo: registros/persistencia_c15_2026-11-28.txt
+Antes: usuarios=15, personajes=18, partidas=106, movimientos=677.
+`docker compose down` (sin -v) eliminó contenedores y redes; los volúmenes
+sonic-memory-card_postgres_data y sonic-memory-card_static_data permanecieron.
+`docker compose up -d` recreó los servicios; db quedó healthy.
+Después: usuarios=15, personajes=18, partidas=106, movimientos=677.
+La partida d8bc365b-f874-45ac-8b9c-75b6b6f8baba conservó estado EN_CURSO y puntaje 0.
+GET /salud/ → HTTP 200; GET / → HTTP 302 al login.
+Veredicto: APROBADA.
+
+## C16 — Acceso público HTTPS
+Registro completo: registros/https_c16_2026-11-28.txt
+http://159-54-142-136.sslip.io/ → HTTP/1.1 308 Permanent Redirect a https://159-54-142-136.sslip.io/
+https://159-54-142-136.sslip.io/ → HTTP/2 302 a /accounts/login/?next=/
+https://159-54-142-136.sslip.io/salud/ → HTTP/2 200, cuerpo {"ok": true}
+Certificado: CN=159-54-142-136.sslip.io, emisor Let's Encrypt (YE2),
+  válido del 21/11/2026 al 19/02/2027, SAN DNS:159-54-142-136.sslip.io.
+Cabeceras: strict-transport-security, x-content-type-options, x-frame-options, referrer-policy.
+Veredicto: APROBADA.
+
+## C17 — Respaldo, borrado y restauración
+Registro completo: registros/respaldo_restauracion_c17_2026-11-28.txt
+pg_dump -Fc → /home/link/backups/sonicmemory_2026-11-28.dump (83 KiB, formato custom, 122 entradas TOC).
+Marca creada: qa_restore_20261128 (auth_user id 16).
+Borrado en la base original: 2 objetos; usuarios 16 → 15; marca = 0.
+Restauración en la base aislada sonic_restaurada_qa con pg_restore --clean --if-exists --no-owner:
+  usuarios=16, personajes=18, partidas=106, movimientos=677, marca=1.
+La copia fuera del servidor por scp queda REQUIERE_HOST: no hay SSH al host Oracle desde esta sesión.
+Veredicto: APROBADA en la instalación local; subprueba scp = REQUIERE_HOST.

@@ -1,0 +1,60 @@
+=== C17: marca de prueba ===
+12 objects imported automatically (use -v 2 for details).
+
+creado 16 qa_restore_20261128
+
+=== C17: pg_dump -Fc ===
+pg_dump exit=0
+-rw-r--r-- 1 link link 83K nov 28 13:20 /home/link/backups/sonicmemory_2026-11-28.dump
+/home/link/backups/sonicmemory_2026-11-28.dump: PostgreSQL custom database dump - v1.15-0
+
+=== C17: contenido del respaldo (primeras entradas) ===
+;
+; Archive created at 2026-11-28 19:20:16 UTC
+;     dbname: sonicmemory
+;     TOC Entries: 122
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.16 (Debian 16.16-1.pgdg13+1)
+;     Dumped by pg_dump version: 16.16 (Debian 16.16-1.pgdg13+1)
+;
+
+=== C17: conteos antes de borrar la marca ===
+usuarios=16
+partidas=106
+
+=== C17: borrado del dato de prueba ===
+12 objects imported automatically (use -v 2 for details).
+
+objetos borrados 2
+
+=== C17: conteos tras el borrado ===
+usuarios=15
+marca=0
+
+=== C17: base aislada de restauración ===
+NOTICE:  database "sonic_restaurada_qa" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+
+=== C17: pg_restore --clean --if-exists ===
+pg_restore exit=0
+
+=== C17: verificación en la base restaurada ===
+usuarios=16
+personajes=18
+partidas=106
+movimientos=677
+marca=1
+qa_restore_20261128|qa.restore.20261128@example.test
+
+## Copia fuera del servidor (scp)
+No hay SSH al host Oracle desde esta sesión (sshd no escucha en localhost y no se dispone de clave del host).
+La copia se guardó en el host local, fuera del contenedor y del volumen de PostgreSQL:
+  /home/link/backups/sonicmemory_2026-11-28.dump
+Comando pendiente para ejecutar desde una máquina con acceso al servidor:
+  scp /home/link/backups/sonicmemory_2026-11-28.dump usuario@159.54.142.136:/ruta/segura/
+Estado de esta subprueba: REQUIERE_HOST.
