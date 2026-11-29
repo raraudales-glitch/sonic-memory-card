@@ -385,7 +385,7 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 - [x] Incorporar capturas de pantalla de todas las vistas del juego, en computadora y teléfono.
 - [x] Ejecutar y documentar los casos M1–M6 del Memory Game, con su relación con cada equipo (ver [sección 11.7](#117-casos-de-prueba-m1m6-del-memory-game-y-relación-con-cada-equipo)).
 - [x] Completar y organizar las evidencias de los casos comunes C01–C17 (ver [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md): 24 aprobadas, 0 fallidas y 1 subprueba `scp` pendiente de host).
-- [ ] Agregar una prueba unitaria propia para M2 (carta ya emparejada).
+- [x] Agregar una prueba unitaria propia para M2 (carta ya emparejada).
 - [x] Documentar CPU, memoria, disco, kernel, redes, volúmenes, cgroups y carga real medidos por SSH en Oracle (ver [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md)).
 - [ ] Completar las salidas de Docker en Oracle (`docker images`, `docker history`, `docker compose ps/top`, redes, volúmenes y `docker stats`) con una cuenta autorizada a usar `sudo`; no es necesario dar permisos administrativos a Gustavo.
 - [x] Documentar la prueba de carga moderada y un fallo controlado.
