@@ -20,7 +20,22 @@ Este directorio reúne las capturas y registros del proyecto. Las evidencias del
 - **Entorno local:** `http://localhost:8081` con Django, Gunicorn, PostgreSQL 16 y Caddy.
 - **Sitio público:** C02 (login/logout) y C16 (HTTPS y `/salud/`), además de comprobaciones de solo lectura.
 - **Pruebas destructivas:** C15 (`down`/`up -d`) y C17 (`pg_dump`/`pg_restore`) se hicieron en local para no afectar Oracle.
-- **Limitación:** no hay SSH al host Oracle desde esta sesión; las salidas de hardware y `docker stats` de producción quedan como `REQUIERE_HOST` con los comandos exactos en el documento de arquitectura.
+- **Oracle:** SSH disponible como `gustavo`. Se midieron host, cgroups, red y carga real. Faltan solo los comandos que requieren `sudo`/Docker (`images`, `history`, `ps`, `top`, `network`, `volumes`, `exec`) y el C17 de producción con `scp`.
+
+## Oracle producción (28/29 nov)
+
+| Dato | Valor |
+|---|---|
+| Host | `sonic-memory-server`, Ubuntu 24.04.5 LTS |
+| Arquitectura | **aarch64**, 1 vCPU Neoverse-N1, KVM |
+| RAM / disco | 5,8 GiB / 45 GB (14 % usado) |
+| Kernel | `7.0.0-1013-oracle` |
+| Límites | web 1,0 CPU / 512 MiB; db 0,5 CPU / 512 MiB; proxy 0,5 CPU / 128 MiB |
+| Carga `-c 10` | 16,78 req/s, 596 ms, 0 fallos; web 20,8 %, db 16,5 % |
+| Carga `-c 20` | 30,21 req/s, 663 ms, 0 fallos; web 41,1 %, db 33,2 % |
+| Memoria en carga | web ~160 MiB, db ~112–118 MiB, proxy ~37–38 MiB |
+
+Registros: [`oracle_host_2026-11-28.txt`](registros/oracle_host_2026-11-28.txt), [`oracle_contenedores_2026-11-28.txt`](registros/oracle_contenedores_2026-11-28.txt), [`oracle_carga_ab_2026-11-28.txt`](registros/oracle_carga_ab_2026-11-28.txt) y [`oracle_carga/`](registros/oracle_carga/).
 
 ## Capturas nuevas
 
@@ -50,6 +65,10 @@ Las capturas del 26 de noviembre (`01-login.jpg` … `17-movil-tablero.jpg`) se 
 | [`registros/c02_publico_2026-11-28.json`](registros/c02_publico_2026-11-28.json) | Login, `/jugar/`, `/perfil/` y logout contra el sitio público HTTPS. |
 | [`registros/pruebas-automatizadas_2026-11-28.txt`](registros/pruebas-automatizadas_2026-11-28.txt) | Salida completa de `python manage.py test` en el contenedor. |
 | [`registros/arquitectura_recursos_2026-11-28.txt`](registros/arquitectura_recursos_2026-11-28.txt) | Salida cruda de `uname`, `lscpu`, `free`, `df`, `docker images`, redes, volúmenes, `docker stats` y límites. |
+| [`registros/oracle_host_2026-11-28.txt`](registros/oracle_host_2026-11-28.txt) | Host Oracle: `uname`, `lscpu`, `free`, `df`, kernel, procesos, puertos, redes y cgroups. |
+| [`registros/oracle_contenedores_2026-11-28.txt`](registros/oracle_contenedores_2026-11-28.txt) | Contenedores Oracle: cgroups, scopes, montajes, volúmenes y veths. |
+| [`registros/oracle_carga_ab_2026-11-28.txt`](registros/oracle_carga_ab_2026-11-28.txt) | Carga real con `ab` y CPU/memoria de `web`/`db`/`proxy` en Oracle. |
+| [`registros/oracle_carga/`](registros/oracle_carga/) | 6 salidas de `ab`, 6 CSV de cgroups y `resumen.json`. |
 | [`registros/prueba_carga_2026-11-28.txt`](registros/prueba_carga_2026-11-28.txt) | 3 × 300 solicitudes con concurrencia 10 y 3 × 300 con 20, con muestras de `docker stats`. |
 | [`registros/docker_stats_carga.txt`](registros/docker_stats_carga.txt) | Muestras crudas de CPU, memoria y `LIMIT` durante las seis corridas. |
 | [`registros/ab_publico_2026-11-28.txt`](registros/ab_publico_2026-11-28.txt) | ApacheBench real contra el sitio público: 3 × 300 con `-c 10` y 3 × 300 con `-c 20`, sin fallos. |
@@ -60,4 +79,9 @@ Las capturas del 26 de noviembre (`01-login.jpg` … `17-movil-tablero.jpg`) se 
 
 ## Pendiente de host
 
-La copia del respaldo fuera del servidor mediante `scp` no se pudo ejecutar porque esta sesión no tiene SSH al host Oracle. El comando exacto y el estado `REQUIERE_HOST` están documentados en [`MATRIZ-PRUEBAS.md`](MATRIZ-PRUEBAS.md) y en el registro de C17. También quedan pendientes las salidas de hardware y `docker stats` de producción; los comandos están en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](EVIDENCIAS-ARQUITECTURA-RECURSOS.md).
+Quedan pendientes solo las operaciones que requieren `sudo` o pertenecer al grupo `docker`:
+
+- `docker images`, `docker history`, `docker compose ps`, `docker compose top`, `docker network inspect`, `docker volume ls` y `docker compose exec web uname -r`.
+- `pg_dump` de la base de producción y la copia externa por `scp` de C17.
+
+El host, los cgroups, la red, los volúmenes montados y la carga real ya están medidos y enlazados arriba. Los comandos exactos para lo pendiente están en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](EVIDENCIAS-ARQUITECTURA-RECURSOS.md), sección 4, y en [`MATRIZ-PRUEBAS.md`](MATRIZ-PRUEBAS.md), fila C17-b.

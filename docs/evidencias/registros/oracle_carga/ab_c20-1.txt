@@ -1,0 +1,48 @@
+This is ApacheBench, Version 2.3 <$Revision$>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 159-54-142-136.sslip.io (be patient)
+
+
+Server Software:        gunicorn
+Server Hostname:        159-54-142-136.sslip.io
+Server Port:            443
+SSL/TLS Protocol:       TLSv1.3,TLS_AES_128_GCM_SHA256,256,128
+TLS Server Name:        159-54-142-136.sslip.io
+
+Document Path:          /clasificacion/?nivel=facil
+Document Length:        5224 bytes
+
+Concurrency Level:      20
+Time taken for tests:   10.439 seconds
+Complete requests:      300
+Failed requests:        0
+Total transferred:      1683900 bytes
+HTML transferred:       1567200 bytes
+Requests per second:    28.74 [#/sec] (mean)
+Time per request:       695.926 [ms] (mean)
+Time per request:       34.796 [ms] (mean, across all concurrent requests)
+Transfer rate:          157.53 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:      219  270  63.2    242     438
+Processing:   280  375  81.3    353     762
+Waiting:      279  375  81.3    352     761
+Total:        499  645 126.3    598    1104
+
+Percentage of the requests served within a certain time (ms)
+  50%    598
+  66%    652
+  75%    717
+  80%    761
+  90%    827
+  95%    898
+  98%   1000
+  99%   1065
+ 100%   1104 (longest request)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Finished 300 requests

@@ -1,22 +1,22 @@
 # Evidencias de arquitectura, Linux, contenedores y recursos
 
 **Proyecto:** Sonic Memory Card · **Fecha:** 28 de noviembre de 2026
-**Entorno de ejecución:** instalación local con Docker Compose sobre CachyOS (kernel 7.3.5), mismo código del repositorio (Django + Gunicorn + PostgreSQL 16 + Caddy).
-**Salida cruda completa:** [`registros/arquitectura_recursos_2026-11-28.txt`](registros/arquitectura_recursos_2026-11-28.txt)
+**Entornos:** instalación local con Docker Compose sobre CachyOS (kernel 7.3.5) y **servidor Oracle** Ubuntu 24.04 (aarch64, 1 vCPU), accesible por SSH como usuario `gustavo`.
+**Salidas crudas:** [local](registros/arquitectura_recursos_2026-11-28.txt) · [host Oracle](registros/oracle_host_2026-11-28.txt) · [contenedores Oracle](registros/oracle_contenedores_2026-11-28.txt) · [carga Oracle](registros/oracle_carga_ab_2026-11-28.txt)
 
-> **Alcance y limitación honesta.** No hay acceso SSH al servidor Oracle desde esta sesión. Por eso las salidas de hardware, kernel, imágenes, redes y `docker stats` corresponden al **host local** donde se levantó la misma pila con Docker Compose. Los valores de producción de Oracle quedan marcados como **REQUIERE_HOST** y se incluyen los comandos exactos para completarlos. No se inventaron datos de Oracle.
+> **Alcance y limitación honesta.** Se ejecutaron en Oracle, por SSH: `uname`, `lscpu`, `free`, `df`, `ps`, puertos, redes, cgroups, montajes/volúmenes y la carga real con `ab` + muestreo de cgroups. **No** se pudieron ejecutar `docker images`, `docker history`, `docker compose ps/top`, `docker network inspect`, `docker volume ls` ni `docker compose exec`, porque el usuario `gustavo` no pertenece al grupo `docker` y no dispone de `sudo` no interactivo. Esas filas se sustituyen por evidencia directa de `/proc`, `/sys/fs/cgroup`, `ip`, `ss` y `ps`, y quedan marcadas como pendientes de `sudo`. El respaldo/restauración de C17 se ejecutó en local; en producción sigue pendiente por falta de credenciales de la base y de un destino `scp`. No se inventaron datos.
 
-## 1. Tabla 7.1 — Resumen de la evidencia recolectada
+## 1. Tabla 7.1 — Resumen de la evidencia recolectada (local)
 
 | # | Evidencia | Comando | Salida real (resumen) | Interpretación | Estado |
 |---|---|---|---|---|---|
-| 1 | Arquitectura del procesador | `uname -m` · `lscpu` | `x86_64`; Intel Core i7-7500U; 4 CPU lógicas (2 núcleos × 2 hilos); VT-x; caché L3 4 MiB | ISA x86_64, 4 vCPU visibles, virtualización VT-x. Es el host local, no Oracle. | Ejecutado en local · Oracle: REQUIERE_HOST |
-| 2 | RAM y almacenamiento | `free -h` · `df -h` | 23 GiB de RAM (18 GiB disponibles); `/` con 891 G, 25 G usados (3 %); `/home` en la misma partición | Hay memoria y disco de sobra para la pila local; no refleja el disco de Oracle. | Ejecutado en local · Oracle: REQUIERE_HOST |
-| 3 | Kernel compartido | `uname -r` · `docker compose exec web uname -r` · `nproc` | Host y contenedor: `7.3.5-2-cachyos`; `nproc=4` en ambos; `/proc/1/cgroup` = `0::/` | El contenedor comparte el kernel del host (no hay kernel propio); solo se aísla con namespaces y cgroups. | Ejecutado en local |
-| 4 | Imagen, contenedor y VM | `docker images` · `docker compose ps` · `docker history` | `sonic-memory-card-web:latest` 315 MB (89 MB de contenido); `postgres:16` 664 MB; `caddy:2` 93,5 MB. `web`, `db` y `proxy` arriba; solo `proxy` publica `0.0.0.0:8081->80/tcp` | La aplicación corre en un contenedor sobre el kernel del host; la base y el web no exponen puertos al exterior. | Ejecutado en local |
-| 5 | Procesos aislados | `docker compose top web` · `ps aux \| grep [g]unicorn` | 4 procesos Gunicorn dentro de `web` (1 maestro + 3 workers); en el host se ven con UID 999 y sus propios PIDs | Gunicorn está aislado dentro del contenedor, pero comparte la tabla de procesos del kernel y el CPU del host. | Ejecutado en local |
-| 6 | Redes, puertos y volúmenes | `docker network inspect` · `docker volume ls` | `frontend`: bridge, `Internal=false`; `backend`: bridge, `Internal=true`. `db` solo en `backend` y sin puertos publicados; `web` en ambas; `proxy` en `frontend`. Volúmenes `sonic-memory-card_postgres_data` y `sonic-memory-card_static_data` | La base de datos queda en una red interna sin acceso directo desde el host; solo Caddy publica el 8081 local (80/443 en producción). | Ejecutado en local |
-| 7 | Consumo y límites (cgroups) | `docker stats --no-stream` · `docker inspect` | Reposo: web 0,01 % CPU / 155,1 MiB de 512 MiB; db 0,00 % / 39,0 MiB de 512 MiB; proxy 0,00 % / 20,1 MiB de 128 MiB. Límites: web 1,0 CPU y 512 MiB; db 0,5 CPU y 512 MiB; proxy 0,5 CPU y 128 MiB | Los límites de `deploy.resources` se aplican como `NanoCpus` y `Memory` en el cgroup de cada contenedor. | Ejecutado en local · Oracle: REQUIERE_HOST |
+| 1 | Arquitectura del procesador | `uname -m` · `lscpu` | `x86_64`; Intel Core i7-7500U; 4 CPU lógicas (2 núcleos × 2 hilos); VT-x; caché L3 4 MiB | ISA x86_64, 4 vCPU visibles, virtualización VT-x. Es el host local. | Local ejecutado · Oracle ejecutado (1.7) |
+| 2 | RAM y almacenamiento | `free -h` · `df -h` | 23 GiB de RAM (18 GiB disponibles); `/` con 891 G, 25 G usados (3 %); `/home` en la misma partición | Hay memoria y disco de sobra para la pila local. | Local ejecutado · Oracle ejecutado (1.7) |
+| 3 | Kernel compartido | `uname -r` · `docker compose exec web uname -r` · `nproc` | Host y contenedor: `7.3.5-2-cachyos`; `nproc=4` en ambos; `/proc/1/cgroup` = `0::/` | El contenedor comparte el kernel del host; solo se aísla con namespaces y cgroups. | Local ejecutado · Oracle: kernel del host verificado; `docker exec` pendiente de sudo |
+| 4 | Imagen, contenedor y VM | `docker images` · `docker compose ps` · `docker history` | `sonic-memory-card-web:latest` 315 MB (89 MB de contenido); `postgres:16` 664 MB; `caddy:2` 93,5 MB. `web`, `db` y `proxy` arriba; solo `proxy` publica `0.0.0.0:8081->80/tcp` | La aplicación corre en un contenedor sobre el kernel del host; la base y el web no exponen puertos al exterior. | Local completo · Oracle parcial (imágenes/history pendientes) |
+| 5 | Procesos aislados | `docker compose top web` · `ps aux \| grep [g]unicorn` | 4 procesos Gunicorn dentro de `web` (1 maestro + 3 workers); en el host se ven con UID 999 y sus propios PIDs | Gunicorn está aislado dentro del contenedor, pero comparte la tabla de procesos del kernel y el CPU del host. | Local ejecutado · Oracle ejecutado vía `ps` (1.7) |
+| 6 | Redes, puertos y volúmenes | `docker network inspect` · `docker volume ls` | `frontend`: bridge, `Internal=false`; `backend`: bridge, `Internal=true`. `db` solo en `backend` y sin puertos publicados; `web` en ambas; `proxy` en `frontend`. Volúmenes `sonic-memory-card_postgres_data` y `sonic-memory-card_static_data` | La base de datos queda en una red interna sin acceso directo desde el host; solo Caddy publica el 8081 local (80/443 en producción). | Local completo · Oracle parcial (red/volúmenes vía `/proc`; `docker inspect` pendiente) |
+| 7 | Consumo y límites (cgroups) | `docker stats --no-stream` · `docker inspect` | Reposo: web 0,01 % CPU / 155,1 MiB de 512 MiB; db 0,00 % / 39,0 MiB de 512 MiB; proxy 0,00 % / 20,1 MiB de 128 MiB. Límites: web 1,0 CPU y 512 MiB; db 0,5 CPU y 512 MiB; proxy 0,5 CPU y 128 MiB | Los límites de `deploy.resources` se aplican como `NanoCpus` y `Memory` en el cgroup de cada contenedor. | Local ejecutado · Oracle ejecutado vía cgroups (1.7 y 2.6) |
 
 ### 1.1. Detalle de CPU y memoria
 
@@ -148,14 +148,83 @@ proxy NanoCpus=500000000   Memory=134217728
 
 **Explicación.** `NanoCpus=1000000000` equivale a 1,0 CPU; `500000000` a 0,5 CPU. `Memory=536870912` son 512 MiB. En reposo el consumo es bajo: ~155 MiB para Django/Gunicorn, ~39 MiB para PostgreSQL y ~20 MiB para Caddy. Los límites existen para evitar que un contenedor consuma todo el host.
 
+### 1.7. Oracle producción (SSH como `gustavo`)
+
+El servidor se llama `sonic-memory-server`, es una VM de Oracle Cloud y se accedió por SSH con la clave `oracle_gustavo`. El usuario `gustavo` **no** está en el grupo `docker` y no tiene `sudo` no interactivo, así que el CLI de Docker no está disponible. La evidencia de contenedores se obtuvo de `/proc`, `/sys/fs/cgroup`, `ip`, `ss` y `ps`.
+
+#### 1.7.1. Hardware y sistema
+
+| Dato | Valor real |
+|---|---|
+| SO | Ubuntu 24.04.5 LTS (Noble Numbat) |
+| Arquitectura | **aarch64** |
+| vCPU | **1** (ARM Neoverse-N1, 1 socket / 1 core / 1 thread) |
+| Virtualización | **KVM** (`systemd-detect-virt` = `kvm`) |
+| RAM | 5,8 GiB totales; 881 MiB usados; 4,9 GiB disponibles |
+| Disco | 45 GB; 5,9 GB usados (14 %); 39 GB disponibles |
+| Kernel | `7.0.0-1013-oracle` (`#13~24.04.1-Ubuntu SMP PREEMPT`) |
+| Uptime / carga | 7 días 22:59; load average 0,18 / 0,13 / 0,10 |
+| Puertos a la escucha | 22, 80, 443 y 111; **no** 5432 ni 8000 |
+
+**Explicación.** Es una VM ARM de un solo vCPU, no un servidor x86_64. El `uname -r` del host es `7.0.0-1013-oracle`; los contenedores son procesos de este mismo kernel, como confirman sus cgroups y montajes. El puerto 5432 de PostgreSQL y el 8000 de Gunicorn no aparecen en el host: solo Caddy publica 80/443 (y SSH 22).
+
+#### 1.7.2. Contenedores, cgroups y límites reales
+
+| Servicio | ID corto | Proceso principal | `cpu.max` | CPU efectiva | `memory.max` | Memoria actual / pico | PIDs |
+|---|---|---|---|---|---|---|---|
+| `web` | `883d4d410a0a` | Gunicorn (1 maestro + 3 workers, usuario `ocarun`) | `100000 100000` | **1,0 CPU** | 536.870.912 B (512 MiB) | 158,1 / 158,6 MiB | 4 |
+| `db` | `ee4c22190c67` | PostgreSQL 16 (6 procesos, `ocarun`) | `50000 100000` | **0,5 CPU** | 536.870.912 B (512 MiB) | 107,9 / 124,8 MiB | 6 |
+| `proxy` | `9a0988a945a2` | Caddy (root) | `50000 100000` | **0,5 CPU** | 134.217.728 B (128 MiB) | 33,0 / 41,9 MiB | 8 |
+
+Los tres aparecen como scopes de systemd `docker-<id>.scope` con descripción `libcontainer container <id>`. Los límites coinciden exactamente con `docker-compose.yml` y se leyeron directamente de `cpu.max`, `memory.max`, `memory.current`, `memory.peak` y `pids.current`.
+
+#### 1.7.3. Montajes y volúmenes
+
+| Servicio | Volumen del host | Punto de montaje en el contenedor |
+|---|---|---|
+| `web` | `sonic-memory-card_static_data` | `/app/staticfiles` |
+| `db` | `sonic-memory-card_postgres_data` | `/var/lib/postgresql/data` |
+| `proxy` | `sonic-memory-card_caddy_config` | `/config` |
+| `proxy` | `sonic-memory-card_caddy_data` | `/data` |
+| `proxy` | `sonic-memory-card_static_data` | `/srv/static` (solo lectura) |
+
+Los montajes se obtuvieron de `/proc/<pid>/mountinfo`; también se ven las capas `overlay` con `lowerdir`/`upperdir` en `/var/lib/containerd/.../snapshots/`. Eso demuestra que los datos de PostgreSQL y los estáticos viven en volúmenes del host, no dentro de la capa efímera del contenedor.
+
+#### 1.7.4. Redes y aislamiento
+
+| Evidencia | Resultado |
+|---|---|
+| Bridges | `br-33e7de460130` = `172.18.0.1/16`; `br-2537f9011361` = `172.19.0.1/16`; `docker0` está `DOWN` |
+| veths | 4 interfaces `veth...` repartidas entre los dos bridges |
+| Interfaces por contenedor | `web`: `eth0` + `eth1`; `db`: solo `eth0`; `proxy`: solo `eth0` |
+| Puertos del host | 22, 80, 443 y 111; no 5432 ni 8000 |
+
+**Explicación.** `web` tiene dos interfaces porque está conectado a las dos redes (`frontend` y `backend`); `db` solo tiene una (la interna) y `proxy` solo una (la pública). El puerto de PostgreSQL no está publicado en el host. Es la misma topología que el `docker-compose.yml` local, comprobada aquí sin `docker network inspect` mediante `/proc/<pid>/net/dev`, `ip` y `ss`.
+
+#### 1.7.5. Lo que no se pudo ejecutar en Oracle
+
+Estos comandos requieren pertenecer al grupo `docker` o usar `sudo`, y `gustavo` no tiene ninguno de los dos:
+
+```bash
+docker images
+docker compose ps
+docker history <imagen_web>
+docker compose top web
+docker network inspect <frontend> <backend>
+docker volume ls
+docker compose exec web uname -r
+```
+
+Se sustituyeron por: `ps` (procesos y workers), cgroups (límites y consumo), `mountinfo` (volúmenes), `ip`/`/proc/<pid>/net/dev` (redes) y `ss` (puertos). Las imágenes y el historial de capas quedan pendientes de `sudo`; no se inventaron nombres ni tamaños de imágenes de Oracle.
+
 ## 2. Prueba de carga de la Sección 7.2
 
 ### 2.1. Método, `ab` y sustituciones
 
 - `ab` (paquete `apache2-utils`) **no está instalado en el host**. Para la prueba real contra el sitio público se ejecutó **ApacheBench desde la imagen oficial `httpd:2.4`** con `--network host`, usando el mismo comando de la guía: `ab -n 300 -c 10|20 https://159-54-142-136.sslip.io/clasificacion/?nivel=facil`.
 - Para la prueba **local** con muestreo de `docker stats` se usó [`scripts/prueba_carga_clasificacion.py`](../../scripts/prueba_carga_clasificacion.py): 300 solicitudes GET, conexiones HTTP persistentes por hilo, la misma ruta y concurrencia (10 y 20), 3 repeticiones por nivel.
-- La prueba local se ejecutó contra `http://localhost:8081/clasificacion/?nivel=facil`. La prueba pública se ejecutó contra Oracle; sus resultados de latencia y throughput son reales, pero **no incluyen `docker stats` de producción** porque no hay SSH al host.
-- `docker stats --no-stream` se muestreó durante cada corrida local (cada ~1–2 s). Durante la corrida pública se muestreó el host local y se confirmó que `web`/`db` locales estaban ociosos; esas muestras **no** representan a Oracle y se conservan solo como control.
+- La prueba local se ejecutó contra `http://localhost:8081/clasificacion/?nivel=facil`. La prueba pública se ejecutó contra Oracle; sus resultados de latencia y throughput son reales. En la segunda ronda (sección 2.6) se añadieron las muestras reales de cgroups de producción por SSH; no se usó `docker stats` porque el CLI requiere `sudo`.
+- `docker stats --no-stream` se muestreó durante cada corrida local (cada ~1–2 s). En Oracle se leyeron `cpu.stat` y `memory.current` de los cgroups de `web`, `db` y `proxy`; es el equivalente directo a `docker stats` sin depender del CLI.
 - En el host también estaba corriendo el proyecto ajeno `ordenes_*`; puede añadir algo de ruido de CPU. Se indica para que la comparación sea interpretada con cautela.
 
 ### 2.2. Resultados por corrida
@@ -193,9 +262,9 @@ Muestras crudas de `docker stats` con la columna `LIMIT`: [`registros/docker_sta
 
 > **Lectura correcta:** esto describe la instalación local en un i7-7500U con 4 CPU. No debe presentarse como capacidad de Oracle. Para producción hay que repetir la prueba en el host real y comparar.
 
-### 2.5. Prueba real con `ab` contra el sitio público
+### 2.5. Primera ronda de `ab` contra el sitio público (sin cgroups)
 
-Se ejecutaron 3 corridas de 300 solicitudes con `-c 10` y 3 con `-c 20` contra `https://159-54-142-136.sslip.io/clasificacion/?nivel=facil`, usando ApacheBench 2.3 desde `httpd:2.4`. El servidor respondió con `gunicorn`, TLS 1.3 y 5224 bytes por página.
+Se ejecutaron 3 corridas de 300 solicitudes con `-c 10` y 3 con `-c 20` contra `https://159-54-142-136.sslip.io/clasificacion/?nivel=facil`, usando ApacheBench 2.3 desde `httpd:2.4`. El servidor respondió con `gunicorn`, TLS 1.3 y 5224 bytes por página. Esta ronda sirvió para validar el endpoint público; la medición definitiva con cgroups de producción está en la sección 2.6.
 
 | Corrida | Conc. | Completas | Fallidas | req/s | Tiempo medio (ms) | Media entre concurrentes (ms) | Duración (s) |
 |---|---|---|---|---|---|---|---|
@@ -211,7 +280,29 @@ Se ejecutaron 3 corridas de 300 solicitudes con `-c 10` y 3 con `-c 20` contra `
 | 10 | 17,05 | 586,39 | 58,64 | 0 | 900 |
 | 20 | 30,05 | 665,50 | 33,27 | 0 | 900 |
 
-**Explicación.** Contra el sitio público, el tiempo por solicitud incluye ~240–250 ms de conexión TLS y ~310–353 ms de proceso en el servidor; el total medio ronda 552–600 ms. Al duplicar la concurrencia de 10 a 20, el rendimiento sube de ~17 a ~30 req/s y el tiempo medio por solicitud crece de ~586 a ~665 ms, sin ninguna solicitud fallida (1800/1800 HTTP 200). La latencia está dominada por la red entre el cliente y Oracle, no solo por CPU. **No se pudieron capturar `docker stats` de los contenedores de Oracle**; las muestras tomadas en el host local durante esta prueba muestran `web`/`db` locales en ~0 % porque no atendieron el tráfico, y se conservan solo como control en [`registros/docker_stats_ab_publico.txt`](registros/docker_stats_ab_publico.txt). Salida completa de `ab`: [`registros/ab_publico_2026-11-28.txt`](registros/ab_publico_2026-11-28.txt).
+**Explicación.** Contra el sitio público, el tiempo por solicitud incluye ~240–250 ms de conexión TLS y ~310–353 ms de proceso en el servidor; el total medio ronda 552–600 ms. Al duplicar la concurrencia de 10 a 20, el rendimiento sube de ~17 a ~30 req/s y el tiempo medio por solicitud crece de ~586 a ~665 ms, sin ninguna solicitud fallida (1800/1800 HTTP 200). La latencia está dominada por la red entre el cliente y Oracle, no solo por CPU. En esta primera ronda no se capturaron cgroups de producción; la medición definitiva con CPU/memoria reales de `web`/`db` está en la sección 2.6. Las muestras locales de esta ronda se conservan solo como control en [`registros/docker_stats_ab_publico.txt`](registros/docker_stats_ab_publico.txt). Salida completa de `ab`: [`registros/ab_publico_2026-11-28.txt`](registros/ab_publico_2026-11-28.txt).
+
+### 2.6. Carga real en Oracle con `ab` y cgroups
+
+Se ejecutaron 3 corridas de 300 solicitudes con `-c 10` y 3 con `-c 20` contra `https://159-54-142-136.sslip.io/clasificacion/?nivel=facil`, con ApacheBench 2.3 desde `httpd:2.4` en el host local. En paralelo, por SSH como `gustavo`, se leyeron cada ~0,5 s `cpu.stat` y `memory.current` de los cgroups de `web`, `db` y `proxy`.
+
+| Corrida | Conc. | Completas | Fallidas | req/s | Tiempo medio (ms) | web CPU% | db CPU% | proxy CPU% | web MEM pico | db MEM pico |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c10-1 | 10 | 300 | 0 | 17,33 | 577,02 | 21,16 | 17,08 | 5,19 | 159,02 MiB | 112,41 MiB |
+| c10-2 | 10 | 300 | 0 | 16,38 | 610,52 | 20,32 | 16,33 | 4,89 | 159,88 MiB | 111,45 MiB |
+| c10-3 | 10 | 300 | 0 | 16,64 | 600,79 | 20,87 | 16,02 | 4,97 | 160,36 MiB | 113,24 MiB |
+| c20-1 | 20 | 300 | 0 | 28,74 | 695,93 | 38,93 | 31,76 | 8,58 | 160,36 MiB | 117,91 MiB |
+| c20-2 | 20 | 300 | 0 | 30,13 | 663,75 | 42,10 | 33,91 | 9,37 | 160,38 MiB | 114,21 MiB |
+| c20-3 | 20 | 300 | 0 | 31,75 | 629,98 | 42,19 | 33,84 | 9,41 | 160,38 MiB | 112,56 MiB |
+
+| Conc. | req/s medio | Tiempo medio (ms) | web CPU% medio | db CPU% medio | proxy CPU% medio | Fallidas |
+|---|---|---|---|---|---|---|
+| 10 | 16,78 | 596,11 | 20,78 | 16,48 | 5,02 | 0 |
+| 20 | 30,21 | 663,22 | 41,07 | 33,17 | 9,12 | 0 |
+
+**Explicación.** En producción, `web` usa ~21 % de su CPU con `-c 10` y ~41 % con `-c 20`; `db` pasa de ~16 % a ~33 % de un núcleo. Como `db` tiene un límite de 0,5 CPU, su 33 % de un núcleo equivale a ~66 % de su cuota; `web` usa ~41 % de su cuota de 1,0 CPU. Ninguno está saturado a 300 solicitudes y 20 concurrentes. El throughput sube de ~16,8 a ~30,2 req/s al duplicar la concurrencia, pero el tiempo medio por solicitud también sube de ~596 a ~663 ms: el límite principal es la latencia de red (≈240–250 ms de conexión TLS y ~310–350 ms de proceso), no la CPU. La memoria se mantiene estable (~160 MiB web, ~112–118 MiB db, ~37–38 MiB proxy), muy por debajo de 512/512/128 MiB. **1800/1800 respuestas correctas, 0 fallidas.**
+
+Archivos crudos: [`registros/oracle_carga_ab_2026-11-28.txt`](registros/oracle_carga_ab_2026-11-28.txt) y [`registros/oracle_carga/`](registros/oracle_carga/) (6 salidas de `ab`, 6 CSV de cgroups y `resumen.json`).
 
 ## 3. Suite automatizada
 
@@ -230,41 +321,42 @@ Destroying test database for alias 'default'...
 
 **Explicación.** Se ejecutaron 53 pruebas: 49 pasaron y 4 se omitieron, sin fallos. Las 4 omitidas son las pruebas de navegador/táctil de `memory/test_tablero_tactil.py`, que requieren la variable `CHROMIUM_BIN` y un Chromium dentro del contenedor `web`; no son fallos de la aplicación. Esas interacciones se cubrieron con Playwright en C09 (recarga/reapertura), C12 (audio) y C13 (360 px y panel móvil). La prueba de concurrencia con `select_for_update` sí se ejecutó y pasó al correrla de forma individual en PostgreSQL. Salida completa: [`registros/pruebas-automatizadas_2026-11-28.txt`](registros/pruebas-automatizadas_2026-11-28.txt).
 
-## 4. Pendientes de ejecución en el host Oracle (REQUIERE_HOST)
+## 4. Pendientes que requieren `sudo`/Docker o credenciales de la base
 
-No hay SSH al servidor desde esta sesión. Para completar la Tabla 7.1 en producción, ejecutar en `~/sonic-memory-card`:
+El host Oracle ya se midió por SSH como `gustavo` (sección 1.7) y la carga real con cgroups está en la sección 2.6. Quedan pendientes solo las operaciones que necesitan el socket de Docker o `sudo`, más el respaldo de producción de C17:
 
-```bash
-uname -m
-lscpu
-free -h
-df -h
-uname -r
-docker compose exec -T web uname -r
-docker images
-docker compose ps
-docker history --no-trunc "$(docker inspect --format '{{.Image}}' "$(docker compose ps -q web)")"
-docker compose top web
-ps aux | grep '[g]unicorn'
-docker network inspect "$(docker network ls --format '{{.Name}}' | grep frontend$)"
-docker network inspect "$(docker network ls --format '{{.Name}}' | grep backend$)"
-docker volume ls
-docker stats --no-stream
-docker inspect --format 'NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}}' "$(docker compose ps -q web)"
-docker inspect --format 'NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}}' "$(docker compose ps -q db)"
-```
+- `docker images`
+- `docker compose ps`
+- `docker history <imagen_web>`
+- `docker compose top web`
+- `docker network inspect <frontend> <backend>`
+- `docker volume ls`
+- `docker compose exec web uname -r`
+- `pg_dump` de producción, `scp` externo y `pg_restore` de C17
 
-Y para completar la parte de **`docker stats` de producción durante la carga** (la latencia y el throughput públicos ya se midieron con `ab` desde el host local; falta asociarlos al consumo real de Oracle):
+Con `sudo`, o con `gustavo` agregado al grupo `docker` y una sesión nueva:
 
 ```bash
-for i in 1 2 3; do
-  ab -n 300 -c 10 https://159-54-142-136.sslip.io/clasificacion/?nivel=facil
-  docker stats --no-stream
-done
-for i in 1 2 3; do
-  ab -n 300 -c 20 https://159-54-142-136.sslip.io/clasificacion/?nivel=facil
-  docker stats --no-stream
-done
+cd /home/ubuntu/sonic-memory-card
+sudo docker images
+sudo docker compose ps
+sudo docker history --no-trunc "$(sudo docker inspect --format '{{.Image}}' "$(sudo docker compose ps -q web)")"
+sudo docker compose top web
+sudo docker network inspect "$(sudo docker network ls --format '{{.Name}}' | grep frontend$)"
+sudo docker network inspect "$(sudo docker network ls --format '{{.Name}}' | grep backend$)"
+sudo docker volume ls
+sudo docker compose exec -T web uname -r
+sudo docker stats --no-stream
 ```
 
-Si `ab` no está instalado en Oracle: `sudo apt-get update && sudo apt-get install -y apache2-utils` (o ejecutar `ab` desde otra máquina y tomar `docker stats` por SSH en paralelo).
+Para C17 en producción, desde `~/sonic-memory-card` y con acceso a la base:
+
+```bash
+sudo docker compose exec -T db pg_dump -U sonic -d sonicmemory -Fc > /home/gustavo/sonicmemory_prod_2026-11-28.dump
+scp /home/gustavo/sonicmemory_prod_2026-11-28.dump usuario@otra-maquina:/ruta/segura/
+# restaurar en una base aislada de producción
+sudo docker compose exec -T db psql -U sonic -d postgres -c "CREATE DATABASE sonic_restaurada_qa;"
+sudo docker compose exec -T db pg_restore -U sonic -d sonic_restaurada_qa --clean --if-exists --no-owner < /home/gustavo/sonicmemory_prod_2026-11-28.dump
+```
+
+El C17 local ya está aprobado y documentado; lo pendiente es repetirlo contra la base de producción y sacar la copia del servidor. El estado se mantiene como `REQUIERE_HOST` en la matriz.
