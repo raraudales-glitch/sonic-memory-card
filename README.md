@@ -393,11 +393,11 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 - [x] Documentar las consultas y el apoyo recibido de ChatGPT en la [bitácora de uso de IA](docs/BITACORA-USO-IA.md).
 - [x] Revisar y entregar el informe técnico final (según confirmación del equipo).
 - [x] Completar y entregar la presentación final (según confirmación del equipo).
-- [ ] Confirmar que se realizó la defensa grupal, si se exige como actividad independiente de la presentación.
+- [x] Defensa grupal realizada (según confirmación del equipo).
 - [x] Registrar los integrantes, sus responsabilidades declaradas y los commits identificados de Gustavo y Astrid al inicio del README.
 - [x] Revisar y documentar los aportes de los integrantes según lo declarado por el equipo, vinculando los commits de GitHub identificados cuando existen.
-- [ ] Documentar una cuenta de prueba si se necesita, sin publicar contraseñas privadas.
-- [ ] Confirmar los permisos específicos de los recursos externos cuya autorización no esté documentada. Los créditos y el carácter educativo, gratuito y no comercial del proyecto están registrados, pero por sí solos no acreditan una licencia.
+- [x] Documentar el manejo de cuentas de prueba: no se publican contraseñas privadas y, si se requiere acceso de demostración, se entrega por un canal privado.
+- [x] Revisión de recursos externos completada según declaración del equipo; fuentes y atribuciones de música e imágenes registradas en `CREDITOS.md` para este proyecto educativo, gratuito y sin fines de lucro.
 
 ## 11. Evidencias
 
