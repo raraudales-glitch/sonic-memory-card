@@ -1,5 +1,6 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from datetime import timedelta
 from threading import Barrier
 from unittest.mock import patch
@@ -146,6 +147,36 @@ class AuditoriaPartidasTests(TestCase):
         self.assertEqual(girar(self.client, partida, distinta, 2).json()["tipo"], "fallo")
         self.assertEqual(girar(self.client, partida, 0, 3).status_code, 409)
         self.assertEqual(Movimiento.objects.filter(partida=partida).count(), 2)
+
+    def test_m2_rechaza_carta_emparejada_sin_modificar_la_partida(self):
+        partida = crear(self.client, "FACIL")
+        primera, segunda = orden_por_parejas(partida)[:2]
+
+        self.assertEqual(girar(self.client, partida, primera, 1).status_code, 200)
+        pareja = girar(self.client, partida, segunda, 2)
+        self.assertEqual(pareja.status_code, 200)
+        self.assertEqual(pareja.json()["tipo"], "pareja")
+
+        partida.refresh_from_db()
+        self.assertEqual(partida.estado_juego["emparejadas"], sorted([primera, segunda]))
+        antes = (
+            deepcopy(partida.estado_juego), partida.movimientos,
+            partida.errores, partida.puntaje, partida.estado,
+            Movimiento.objects.filter(partida=partida).count(),
+        )
+
+        rechazada = girar(self.client, partida, primera, 3)
+        self.assertEqual(rechazada.status_code, 400)
+        self.assertEqual(rechazada.json()["error"], "Esta carta ya está descubierta")
+
+        partida.refresh_from_db()
+        despues = (
+            partida.estado_juego, partida.movimientos,
+            partida.errores, partida.puntaje, partida.estado,
+            Movimiento.objects.filter(partida=partida).count(),
+        )
+        self.assertEqual(despues, antes)
+        self.assertEqual(partida.movimientos, 2)
 
     def test_tiempo_se_controla_en_el_servidor(self):
         partida = crear(self.client)
