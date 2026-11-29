@@ -1,0 +1,90 @@
+{
+  "fecha": "2026-11-28T13:16:56",
+  "partida_id": "d8bc365b-f874-45ac-8b9c-75b6b6f8baba",
+  "dificultad": "DIFICIL",
+  "peticiones": {
+    "GET /partidas/<id>/": {
+      "status": 200,
+      "bytes_html": 28524
+    },
+    "GET /api/partidas/<id>/estado/": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "id": "d8bc365b-f874-45ac-8b9c-75b6b6f8baba",
+        "estado": "EN_CURSO",
+        "cierre_pendiente": false,
+        "tiempo_restante": 210,
+        "fallos": 0,
+        "fallos_maximos": 22,
+        "parejas_encontradas": 0,
+        "parejas_objetivo": 18,
+        "emparejadas": [],
+        "visibles": [],
+        "bloqueado_hasta": null,
+        "espera_ms": 0,
+        "ultima_secuencia": 0,
+        "puntaje": 0
+      }
+    },
+    "POST /api/partidas/<id>/accion/": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "tipo": "primera",
+        "carta": {
+          "posicion": 0,
+          "clave": "surge",
+          "nombre": "Surge",
+          "imagen": "memory/images/personajes/SURGE.png"
+        },
+        "estado": "EN_CURSO",
+        "tiempo_restante": 210,
+        "puntaje": 0,
+        "fallos": 0,
+        "parejas_encontradas": 0
+      }
+    }
+  },
+  "verificaciones": {
+    "html_contiene_orden": false,
+    "html_contiene_estado_juego": false,
+    "html_contiene_semilla": false,
+    "html_imagenes_de_personajes": [],
+    "html_orden_serializado": false,
+    "estado_campos": [
+      "bloqueado_hasta",
+      "cierre_pendiente",
+      "emparejadas",
+      "espera_ms",
+      "estado",
+      "fallos",
+      "fallos_maximos",
+      "id",
+      "ok",
+      "parejas_encontradas",
+      "parejas_objetivo",
+      "puntaje",
+      "tiempo_restante",
+      "ultima_secuencia",
+      "visibles"
+    ],
+    "estado_contiene_orden": false,
+    "estado_visibles": 0,
+    "estado_emparejadas": 0,
+    "accion_status": 200,
+    "accion_campos": [
+      "carta",
+      "estado",
+      "fallos",
+      "ok",
+      "parejas_encontradas",
+      "puntaje",
+      "tiempo_restante",
+      "tipo"
+    ],
+    "accion_contiene_orden": false,
+    "accion_contiene_semilla": false
+  },
+  "veredicto": "APROBADA"
+}

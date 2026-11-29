@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-11-28T13:31:29",
+  "base": "https://159-54-142-136.sslip.io",
+  "login": {
+    "status": 200,
+    "url_final": "https://159-54-142-136.sslip.io/"
+  },
+  "jugar": {
+    "status": 200,
+    "url_final": "https://159-54-142-136.sslip.io/jugar/"
+  },
+  "perfil": {
+    "status": 200,
+    "url_final": "https://159-54-142-136.sslip.io/perfil/"
+  },
+  "logout": {
+    "status": 200,
+    "url_final": "https://159-54-142-136.sslip.io/accounts/login/"
+  },
+  "jugar_despues_logout": {
+    "status": 200,
+    "url_final": "https://159-54-142-136.sslip.io/accounts/login/?next=/jugar/"
+  },
+  "veredicto": "APROBADA"
+}

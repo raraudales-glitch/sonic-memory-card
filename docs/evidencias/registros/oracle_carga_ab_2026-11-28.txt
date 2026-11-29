@@ -1,0 +1,36 @@
+# Carga real contra Oracle con ab + muestreo de cgroups
+# Fecha: 2026-11-28/29 (UTC) · Host: sonic-memory-server (Ubuntu 24.04, aarch64, 1 vCPU)
+
+## Método
+- ApacheBench 2.3 desde la imagen oficial `httpd:2.4` en el host local, `--network host`.
+- 3 corridas de 300 solicitudes con `-c 10` y 3 con `-c 20` contra `https://159-54-142-136.sslip.io/clasificacion/?nivel=facil`.
+- En paralelo, por SSH como `gustavo`, se leyeron cada ~0,5 s `cpu.stat` y `memory.current` de los cgroups de `web`, `db` y `proxy`.
+- `CPU%` está expresado respecto a un núcleo completo. Límites: web 1,0 CPU; db 0,5 CPU; proxy 0,5 CPU.
+
+## Resultados por corrida
+| Corrida | Conc. | Completas | Fallidas | req/s | Tiempo medio (ms) | web CPU% | db CPU% | proxy CPU% | web MEM pico | db MEM pico |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c10-1 | 10 | 300 | 0 | 17.33 | 577.017 | 21.16 | 17.08 | 5.19 | 159.02 MiB | 112.41 MiB |
+| c10-2 | 10 | 300 | 0 | 16.38 | 610.517 | 20.32 | 16.33 | 4.89 | 159.88 MiB | 111.45 MiB |
+| c10-3 | 10 | 300 | 0 | 16.64 | 600.791 | 20.87 | 16.02 | 4.97 | 160.36 MiB | 113.24 MiB |
+| c20-1 | 20 | 300 | 0 | 28.74 | 695.926 | 38.93 | 31.76 | 8.58 | 160.36 MiB | 117.91 MiB |
+| c20-2 | 20 | 300 | 0 | 30.13 | 663.747 | 42.10 | 33.91 | 9.37 | 160.38 MiB | 114.21 MiB |
+| c20-3 | 20 | 300 | 0 | 31.75 | 629.978 | 42.19 | 33.84 | 9.41 | 160.38 MiB | 112.56 MiB |
+
+## Promedios
+| Conc. | req/s medio | Tiempo medio (ms) | web CPU% medio | db CPU% medio | proxy CPU% medio | Fallidas |
+|---|---|---|---|---|---|---|
+| 10 | 16.78 | 596.11 | 20.78 | 16.48 | 5.02 | 0 |
+| 20 | 30.21 | 663.22 | 41.07 | 33.17 | 9.12 | 0 |
+
+## Lectura técnica
+- `web` usa ~20 % de su CPU con `-c 10` y ~41 % con `-c 20`; `db` pasa de ~16 % a ~34 % de un núcleo.
+- Como `db` tiene límite de 0,5 CPU, su 34 % de un núcleo equivale a ~68 % de su cuota. `web` usa ~41 % de su cuota de 1,0 CPU.
+- Ninguno de los dos está saturado a 300 solicitudes y 20 concurrentes. El límite principal es la latencia de red (~600 ms por solicitud), no la CPU.
+- Memoria estable: ~160 MiB en web, ~112–118 MiB en db y ~37–38 MiB en proxy, muy por debajo de 512/512/128 MiB.
+- 1800/1800 respuestas correctas, 0 fallidas.
+
+## Archivos crudos
+- `oracle_carga/ab_c10_1.txt` … `ab_c20_3.txt`: salida completa de ApacheBench.
+- `oracle_carga/stats_c10_1.csv` … `stats_c20_3.csv`: muestras de cgroups (timestamp ns | web usage | web mem | db usage | db mem | proxy usage | proxy mem).
+- `oracle_carga/resumen.json`: resumen estructurado.

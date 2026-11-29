@@ -18,7 +18,7 @@
 
 Las responsabilidades de Raúl y Stanley se registran según lo indicado por el equipo; las contribuciones de Gustavo y Astrid incluyen referencias a los commits identificados. La [bitácora de uso de IA](docs/BITACORA-USO-IA.md) explica las consultas realizadas durante el desarrollo.
 
-> **Estado del proyecto (noviembre de 2026):** aplicación desarrollada y publicada en Oracle Cloud con Django, PostgreSQL, Gunicorn, Caddy y HTTPS. El juego dispone de usuarios, partidas, resultados, clasificación y TOP 5 semanal. En Oracle se ejecutaron 46 pruebas: **44 aprobadas, 0 fallidas y 2 omitidas** porque las pruebas de navegador requieren Chromium. En una instalación local con Chromium la suite actual ejecutó **53 pruebas, todas aprobadas**, incluidas las de pantalla táctil. También documentamos capturas del juego, la verificación del TOP 5 por nivel, una restauración de respaldo, una prueba de carga moderada y un fallo controlado (ver [sección 11](#11-evidencias)). El **28 de noviembre de 2026** se ejecutaron y organizaron los casos **M1–M6 y C01–C17** en [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md) y las evidencias de arquitectura, recursos y carga en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md). También se midieron por SSH el hardware, los cgroups y la carga real del servidor Oracle. Quedan pendientes las salidas de `docker images/history/ps/top/network/volumes` de Oracle (requieren `sudo`), la copia externa por `scp` de C17 y la mejora de la animación inicial de previsualización.
+> **Estado del proyecto (noviembre de 2026):** aplicación desarrollada y publicada en Oracle Cloud con Django, PostgreSQL, Gunicorn, Caddy y HTTPS. El juego dispone de usuarios, partidas, resultados, clasificación y TOP 5 semanal. En Oracle se ejecutaron 46 pruebas: **44 aprobadas, 0 fallidas y 2 omitidas** porque las pruebas de navegador requieren Chromium. En una instalación local con Chromium la suite actual ejecutó **53 pruebas, todas aprobadas**, incluidas las de pantalla táctil. También documentamos capturas del juego, la verificación del TOP 5 por nivel, una restauración de respaldo, una prueba de carga moderada y un fallo controlado (ver [sección 11](#11-evidencias)). El **28 de noviembre de 2026** se ejecutaron y organizaron los casos **M1–M6 y C01–C17** en [`MATRIZ-PRUEBAS.md`](docs/evidencias/MATRIZ-PRUEBAS.md) y las evidencias de arquitectura, recursos y carga en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](docs/evidencias/EVIDENCIAS-ARQUITECTURA-RECURSOS.md). También se midieron por SSH el hardware, los cgroups y la carga real del servidor Oracle. La mejora de previsualización, el informe y la presentación se registran como concluidos según confirmación del equipo. Quedan por recopilar las salidas de `docker images/history/ps/top/network/volumes` de Oracle (requieren `sudo`) y la copia externa por `scp` de C17.
 
 ## 1. Descripción
 
@@ -117,7 +117,7 @@ Puntaje si pierde, abandona o agota el tiempo = 0
 
 El puntaje oficial se calcula y conserva en el servidor. El proyecto contempla una tolerancia de **2 segundos por latencia**, según la guía académica, y evita que recargar la página reinicie el tiempo oficial o que un movimiento repetido otorgue puntos adicionales.
 
-**Observación de usabilidad pendiente:** en pruebas con teléfono y computadora comprobamos una mejora en la fluidez del volteo normal. Sin embargo, la **previsualización inicial de Fácil y Normal aún se percibe brusca** y necesita una transición visual más suave. No se considera resuelta esa mejora estética.
+**Actualización de usabilidad:** con la optimización del tablero para teléfono se ajustaron las transiciones y la respuesta táctil, incluida la previsualización inicial de Fácil y Normal. El equipo confirma que esta mejora ya fue realizada; conviene conservar una comprobación visual en dispositivos físicos para futuras actualizaciones.
 
 ## 5. Instalación y ejecución local
 
@@ -358,7 +358,7 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 - [x] Incorporar música, efectos, animaciones y controles de volumen.
 - [x] Documentar recursos gráficos y sonoros en `CREDITOS.md`.
 - [x] Optimizar imágenes y respuesta táctil del tablero.
-- [ ] Mejorar la suavidad de la previsualización inicial de Fácil y Normal.
+- [x] Mejorar la suavidad de la previsualización inicial de Fácil y Normal (realizado durante la optimización móvil, según confirmación del equipo).
 - [x] Verificar con Chromium las pruebas de interacción táctil (53/53 aprobadas en instalación local; ver [registro](docs/evidencias/registros/pruebas-automatizadas.txt)).
 - [x] Jugar una partida oficial en cada nivel y comprobar que el TOP 5 semanal muestra una tabla independiente por dificultad.
 
@@ -391,12 +391,13 @@ La API de volteo recibe `posicion` y `seq_num` en JSON. La API verifica sesión,
 - [x] Documentar la prueba de carga moderada y un fallo controlado.
 - [x] Demostrar la restauración desde un respaldo sin afectar datos reales.
 - [x] Documentar las consultas y el apoyo recibido de ChatGPT en la [bitácora de uso de IA](docs/BITACORA-USO-IA.md).
-- [ ] Revisar y entregar el informe técnico final.
-- [ ] Completar la presentación final y la defensa grupal.
+- [x] Revisar y entregar el informe técnico final (según confirmación del equipo).
+- [x] Completar y entregar la presentación final (según confirmación del equipo).
+- [ ] Confirmar que se realizó la defensa grupal, si se exige como actividad independiente de la presentación.
 - [x] Registrar los integrantes, sus responsabilidades declaradas y los commits identificados de Gustavo y Astrid al inicio del README.
-- [ ] Verificar los aportes y los commits de todos los integrantes que aún no estén vinculados a una cuenta de GitHub.
+- [x] Revisar y documentar los aportes de los integrantes según lo declarado por el equipo, vinculando los commits de GitHub identificados cuando existen.
 - [ ] Documentar una cuenta de prueba si se necesita, sin publicar contraseñas privadas.
-- [ ] Verificar licencias o permisos de los recursos externos pendientes.
+- [ ] Confirmar los permisos específicos de los recursos externos cuya autorización no esté documentada. Los créditos y el carácter educativo, gratuito y no comercial del proyecto están registrados, pero por sí solos no acreditan una licencia.
 
 ## 11. Evidencias
 

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "M1",
+    "procedimiento": "Voltear posición 0 con seq 1 y repetir posición 0 con seq 2 en Difícil.",
+    "esperado": "Segundo volteo HTTP 400 sin fallo ni movimiento nuevo.",
+    "obtenido": "HTTP 400: Esta carta ya está descubierta; fallos=0, secuencia=1.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "M2",
+    "procedimiento": "Emparejar posiciones [0, 34] y volver a voltear 0.",
+    "esperado": "HTTP 400 y estado sin cambios.",
+    "obtenido": "HTTP 400: Esta carta ya está descubierta; estado idéntico=True.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "M3",
+    "procedimiento": "Crear Difícil, revisar HTML, GET estado y primer POST acción; buscar 'orden', imágenes de personajes y el orden serializado.",
+    "esperado": "El orden completo nunca viaja al navegador.",
+    "obtenido": "HTML sin 'orden', sin imágenes de personajes y sin el orden serializado; estado solo con cartas visibles/emparejadas; acción sin orden ni semilla. (El criterio inicial marcó falsos positivos por 'sonic-logo' y 'webkit'; se corrigió la prueba, no la aplicación.)",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "capturas/M3_network_sin_orden.png"
+  },
+  {
+    "id": "M3-b",
+    "procedimiento": "Solicitar dos veces POST /vista-previa/ en Fácil.",
+    "esperado": "Primera entrega 16 cartas una sola vez, sin semilla y con no-store; segunda vacía.",
+    "obtenido": "1.ª: 16 cartas, activa=True, Cache-Control=max-age=0, no-cache, no-store, must-revalidate, private; 2.ª: 0 cartas.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "M4",
+    "procedimiento": "En Difícil, forzar 23 fallos (límite 22) y volver a jugar.",
+    "esperado": "PERDIDA, puntaje 0 y siguiente acción HTTP 409.",
+    "obtenido": "estado=PERDIDA, puntaje=0, siguiente HTTP 409.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "M5",
+    "procedimiento": "Normal: 3 fallos intencionales y resolver las 10 parejas.",
+    "esperado": "GANADA y puntaje igual a la fórmula con ×1,5.",
+    "obtenido": "estado=GANADA, fallos=3, restante=145, puntaje=2475, esperado=2475.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C01",
+    "procedimiento": "Registro válido, correo duplicado y contraseña 123456.",
+    "esperado": "Válido entra al juego; duplicado y débil muestran errores sin crear cuenta.",
+    "obtenido": "válido OK; duplicado HTTP 200 con mensaje; débil HTTP 200 con errores.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C02",
+    "procedimiento": "Abrir /jugar/ sin sesión, iniciar sesión con correo, cerrar sesión y reabrir /jugar/.",
+    "esperado": "Redirección al login sin sesión y después del logout.",
+    "obtenido": "sin sesión → http://localhost:8081/accounts/login/?next=/jugar/; login HTTP 200; logout HTTP 200; después → http://localhost:8081/accounts/login/?next=/jugar/.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C03",
+    "procedimiento": "Usuario Beto intenta abrir tablero, estado y acción de una partida de Ana.",
+    "esperado": "HTTP 404 en las tres rutas.",
+    "obtenido": "tablero=404, estado=404, acción=404.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C04",
+    "procedimiento": "Fácil 4×4: vista previa 3 s y resolver las 8 parejas sin fallos.",
+    "esperado": "GANADA, 8 parejas y puntaje ×1,0 según fórmula.",
+    "obtenido": "estado=GANADA, parejas=8, puntaje=1730 (esperado 1730).",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "capturas/tablero_4x4.png"
+  },
+  {
+    "id": "C05",
+    "procedimiento": "Crear y ganar Fácil, Normal y Difícil; verificar dimensiones, tiempos, fallos, vista previa y multiplicador.",
+    "esperado": "Cada nivel cumple su tabla y su multiplicador.",
+    "obtenido": "[{\"nivel\": \"FACIL\", \"filas\": 4, \"columnas\": 4, \"cartas\": 16, \"tiempo\": 150, \"fallos\": 16, \"previa\": 3.0, \"previa_cartas\": 16, \"puntaje\": 1735, \"esperado\": 1735, \"estado\": \"GANADA\"}, {\"nivel\": \"NORMAL\", \"filas\": 4, \"columnas\": 5, \"cartas\": 20, \"tiempo\": 150, \"fallos\": 15, \"previa\": 1.5, \"previa_cartas\": 20, \"puntaje\": 2610, \"esperado\": 2610, \"estado\": \"GANADA\"}, {\"nivel\": \"DIFICIL\", \"filas\": 6, \"columnas\": 6, \"cartas\": 36, \"tiempo\": 210, \"fallos\": 22, \"previa\": 0, \"previa_cartas\": 0, \"puntaje\": 4090, \"esperado\": 4090, \"estado\": \"GANADA\"}]",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "capturas/tablero_4x4.png, capturas/tablero_4x5.png, capturas/tablero_6x6.png"
+  },
+  {
+    "id": "C08",
+    "procedimiento": "Comparar el puntaje guardado de cada nivel contra la fórmula manual.",
+    "esperado": "Puntaje guardado = (1000 + 5×restante − 25×fallos) × multiplicador, mínimo 100×multiplicador.",
+    "obtenido": "FACIL: 1735 = fórmula con ×1.0; NORMAL: 2610 = fórmula con ×1.5; DIFICIL: 4090 = fórmula con ×2.0",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C06",
+    "procedimiento": "Victoria (C04/C05), derrota (M4) y abandono explícito; intentar jugar después.",
+    "esperado": "Estados GANADA/PERDIDA/ABANDONADA y bloqueo 409.",
+    "obtenido": "abandono=ABANDONADA, puntaje=0, siguiente HTTP 409; victoria y derrota verificadas en C04/C05/M4.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C10",
+    "procedimiento": "Repetir seq 1 con la misma carta, con otra carta y abandonar dos veces.",
+    "esperado": "Misma jugada idempotente; secuencia reutilizada con otra carta 409; abandono idempotente.",
+    "obtenido": "repetida HTTP 200 e idéntica=True; otra carta HTTP 409; secuencia=1; abandonos 200/200.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C11",
+    "procedimiento": "Crear/abandonar 12 partidas, abrir /historial/ y /historial/?pagina=2, /perfil/ y /clasificacion/ por nivel.",
+    "esperado": "Historial paginado de 10, perfil con estadísticas y clasificación separada por nivel (máx. 10).",
+    "obtenido": "página 1=10 filas, página 2=10 filas; perfil HTTP 200; clasificación={'facil': 4, 'normal': 4, 'dificil': 4}.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C14",
+    "procedimiento": "Dos usuarios crean partidas y voltean cartas de forma intercalada.",
+    "esperado": "Cada partida conserva su propio estado y secuencia.",
+    "obtenido": "IDs distintos; secuencias independientes 1→2; visibles independientes.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "M6",
+    "procedimiento": "Crear Fácil y esperar 150 s sin jugar; consultar estado e intentar voltear.",
+    "esperado": "TIEMPO_AGOTADO, puntaje 0 y acción HTTP 409.",
+    "obtenido": "estado=TIEMPO_AGOTADO, restante=0, acción HTTP 409, puntaje=0.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  },
+  {
+    "id": "C07",
+    "procedimiento": "Dejar vencer el tiempo límite en Fácil y consultar estado/acción.",
+    "esperado": "TIEMPO_AGOTADO, puntaje 0 y bloqueo de acciones.",
+    "obtenido": "estado=TIEMPO_AGOTADO, restante=0, acción HTTP 409, puntaje=0.",
+    "estado": "APROBADA",
+    "correccion": "Ninguna",
+    "evidencia": "registros/qa_http_resultados_2026-11-28.json"
+  }
+]

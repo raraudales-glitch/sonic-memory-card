@@ -1,0 +1,116 @@
+[
+  {
+    "label": "c10-1",
+    "conc": 10,
+    "ab": {
+      "complete": "300",
+      "failed": "0",
+      "rps": "17.33",
+      "mean_ms": "577.017",
+      "taken_s": "17.311"
+    },
+    "muestras": 70,
+    "ventana_s": 16.114,
+    "web_cpu_pct": 21.16,
+    "db_cpu_pct": 17.08,
+    "proxy_cpu_pct": 5.19,
+    "web_mem_peak_mib": 159.02,
+    "db_mem_peak_mib": 112.41,
+    "proxy_mem_peak_mib": 37.21
+  },
+  {
+    "label": "c10-2",
+    "conc": 10,
+    "ab": {
+      "complete": "300",
+      "failed": "0",
+      "rps": "16.38",
+      "mean_ms": "610.517",
+      "taken_s": "18.315"
+    },
+    "muestras": 70,
+    "ventana_s": 17.102,
+    "web_cpu_pct": 20.32,
+    "db_cpu_pct": 16.33,
+    "proxy_cpu_pct": 4.89,
+    "web_mem_peak_mib": 159.88,
+    "db_mem_peak_mib": 111.45,
+    "proxy_mem_peak_mib": 37.23
+  },
+  {
+    "label": "c10-3",
+    "conc": 10,
+    "ab": {
+      "complete": "300",
+      "failed": "0",
+      "rps": "16.64",
+      "mean_ms": "600.791",
+      "taken_s": "18.024"
+    },
+    "muestras": 70,
+    "ventana_s": 17.1,
+    "web_cpu_pct": 20.87,
+    "db_cpu_pct": 16.02,
+    "proxy_cpu_pct": 4.97,
+    "web_mem_peak_mib": 160.36,
+    "db_mem_peak_mib": 113.24,
+    "proxy_mem_peak_mib": 37.55
+  },
+  {
+    "label": "c20-1",
+    "conc": 20,
+    "ab": {
+      "complete": "300",
+      "failed": "0",
+      "rps": "28.74",
+      "mean_ms": "695.926",
+      "taken_s": "10.439"
+    },
+    "muestras": 70,
+    "ventana_s": 8.936,
+    "web_cpu_pct": 38.93,
+    "db_cpu_pct": 31.76,
+    "proxy_cpu_pct": 8.58,
+    "web_mem_peak_mib": 160.36,
+    "db_mem_peak_mib": 117.91,
+    "proxy_mem_peak_mib": 38.09
+  },
+  {
+    "label": "c20-2",
+    "conc": 20,
+    "ab": {
+      "complete": "300",
+      "failed": "0",
+      "rps": "30.13",
+      "mean_ms": "663.747",
+      "taken_s": "9.956"
+    },
+    "muestras": 70,
+    "ventana_s": 8.44,
+    "web_cpu_pct": 42.1,
+    "db_cpu_pct": 33.91,
+    "proxy_cpu_pct": 9.37,
+    "web_mem_peak_mib": 160.38,
+    "db_mem_peak_mib": 114.21,
+    "proxy_mem_peak_mib": 38.01
+  },
+  {
+    "label": "c20-3",
+    "conc": 20,
+    "ab": {
+      "complete": "300",
+      "failed": "0",
+      "rps": "31.75",
+      "mean_ms": "629.978",
+      "taken_s": "9.450"
+    },
+    "muestras": 70,
+    "ventana_s": 8.426,
+    "web_cpu_pct": 42.19,
+    "db_cpu_pct": 33.84,
+    "proxy_cpu_pct": 9.41,
+    "web_mem_peak_mib": 160.38,
+    "db_mem_peak_mib": 112.56,
+    "proxy_mem_peak_mib": 38.11
+  }
+]

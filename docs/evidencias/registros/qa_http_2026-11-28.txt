@@ -1,0 +1,52 @@
+# QA Sonic Memory Card — http://localhost:8081
+# Fecha: 2026-11-28T13:14:26 · modo: local
+
+Usuarios QA: qa.ana.20261128-131426@example.test / qa.beto.20261128-131426@example.test / qa.m6.20261128-131426@example.test
+## M1 — misma carta dos veces
+  primer volteo HTTP 200; segundo HTTP 400 · Esta carta ya está descubierta
+  estado: fallos=0, ultima_secuencia=1
+## M2 — carta ya emparejada
+  pareja [0, 34] · tercer volteo HTTP 400 · Esta carta ya está descubierta
+  antes={'fallos': 0, 'parejas_encontradas': 1, 'ultima_secuencia': 2, 'estado': 'EN_CURSO'} después={'fallos': 0, 'parejas_encontradas': 1, 'ultima_secuencia': 2, 'estado': 'EN_CURSO'}
+## M3 — tablero oculto
+  HTML: 'orden'=False; imágenes de personajes=[]; orden serializado en HTML=False
+  estado: visibles=0, emparejadas=0, campos=['bloqueado_hasta', 'cierre_pendiente', 'emparejadas', 'espera_ms', 'estado', 'fallos', 'fallos_maximos', 'id', 'ok', 'parejas_encontradas', 'parejas_objetivo', 'puntaje', 'tiempo_restante', 'ultima_secuencia', 'visibles']
+  acción: reveló lanolin; contiene orden=False, semilla=False
+  vista previa 1: activa=True, cartas=16, Cache-Control=max-age=0, no-cache, no-store, must-revalidate, private
+  vista previa 2: activa=False, cartas=0
+## M4 — fallos permitidos + 1
+  fallo 23: HTTP 200 · estado=PERDIDA · puntaje=0
+  siguiente acción: HTTP 409 · La partida ya terminó
+## M5 — victoria y puntaje
+  última pareja: HTTP 200 · estado=GANADA · fallos=3 · restante=145 · puntaje=2475
+  fórmula: (1000 + 5×145 − 25×3) × 1,5 = 2475
+## C01 — registro
+  registro válido: /jugar/ HTTP 200; duplicado HTTP 200; débil HTTP 200
+## C02 — autenticación y cierre
+  /jugar/ sin sesión → http://localhost:8081/accounts/login/?next=/jugar/ (HTTP 200)
+  login HTTP 200; logout HTTP 200; /jugar/ después → http://localhost:8081/accounts/login/?next=/jugar/
+## C03 — privacidad entre usuarios
+  Beto → tablero HTTP 404, estado HTTP 404, acción HTTP 404
+## C04 — partida completa Fácil
+  estado=GANADA, parejas=8, restante=146, puntaje=1730, esperado=1730
+## C05 — tres niveles
+  FACIL: 4×4, 16 cartas, 150s, fallos 16, previa 3.0s, puntaje 1735 (esperado 1735)
+  NORMAL: 4×5, 20 cartas, 150s, fallos 15, previa 1.5s, puntaje 2610 (esperado 2610)
+  DIFICIL: 6×6, 36 cartas, 210s, fallos 22, previa 0s, puntaje 4090 (esperado 4090)
+## C08 — cálculo de puntaje
+  FACIL: 1735 = fórmula con ×1.0; NORMAL: 2610 = fórmula con ×1.5; DIFICIL: 4090 = fórmula con ×2.0
+## C06 — victoria, derrota y abandono
+  abandono HTTP 200 · estado=ABANDONADA · siguiente acción HTTP 409
+## C10 — idempotencia
+  seq 1 repetida misma carta HTTP 200 (misma respuesta=True); seq 1 con otra carta HTTP 409
+  estado tras repetir: ultima_secuencia=1; abandono 1 HTTP 200, abandono 2 HTTP 200
+## C11 — historial, perfil y clasificación
+  historial página 1: 10 filas; página 2: 10 filas
+  perfil HTTP 200; clasificación filas={'facil': 4, 'normal': 4, 'dificil': 4}
+## C14 — usuarios simultáneos
+  Ana partida 21aa7a82-5230-48a7-ae0b-5cde598d635c secuencia 2; Beto partida 8393fa8f-6ed2-46d6-926c-5da9bf25d8cc secuencia 2
+## M6 — tiempo agotado (esperando hilo)
+  inicio 13:14:28 · límite 150s · fin 13:17:02
+  GET estado: TIEMPO_AGOTADO · restante=0 · cierre_pendiente=True
+  acción: HTTP 409 · estado=TIEMPO_AGOTADO · puntaje=0
+  BD: TIEMPO_AGOTADO|0
