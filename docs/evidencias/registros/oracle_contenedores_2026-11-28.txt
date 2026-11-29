@@ -1,0 +1,124 @@
+=== procesos clave ===
+  18732 ocarun   postgres        postgres
+  18811 ocarun   postgres        postgres: checkpointer 
+  18812 ocarun   postgres        postgres: background writer 
+  18814 ocarun   postgres        postgres: walwriter 
+  18815 ocarun   postgres        postgres: autovacuum launcher 
+  18816 ocarun   postgres        postgres: logical replication launcher 
+  18934 root     caddy           caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+ 447140 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+ 447172 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+ 447173 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+ 447174 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+1531975 gustavo  bash            bash -c echo "=== procesos clave ==="; ps -eo pid,user,comm,args --sort=pid | grep -E "[g]unicorn|[p]ostgres|[c]addy" | head -20; echo; echo "=== cgroups ==="; for pid in $(ps -eo pid,comm | awk "\$2 ~ /gunicorn|postgres|caddy/ {print \$1}" | head -12); do echo "PID $pid $(cat /proc/$pid/comm 2>/dev/null)"; cat /proc/$pid/cgroup 2>/dev/null; done; echo; echo "=== cgroup raiz ==="; cat /proc/1/cgroup; ls -d /sys/fs/cgroup/system.slice/docker-*.scope 2>/dev/null | head -10
+
+=== cgroups ===
+PID 18732 postgres
+0::/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+PID 18811 postgres
+0::/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+PID 18812 postgres
+0::/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+PID 18814 postgres
+0::/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+PID 18815 postgres
+0::/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+PID 18816 postgres
+0::/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+PID 18934 caddy
+0::/system.slice/docker-9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed.scope
+PID 447140 gunicorn
+0::/system.slice/docker-883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735.scope
+PID 447172 gunicorn
+0::/system.slice/docker-883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735.scope
+PID 447173 gunicorn
+0::/system.slice/docker-883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735.scope
+PID 447174 gunicorn
+0::/system.slice/docker-883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735.scope
+
+=== cgroup raiz ===
+0::/init.scope
+/sys/fs/cgroup/system.slice/docker-883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735.scope
+/sys/fs/cgroup/system.slice/docker-9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed.scope
+/sys/fs/cgroup/system.slice/docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+=== systemctl scopes ===
+--- 883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735 ---
+MemoryCurrent=165797888
+TasksCurrent=4
+CPUQuotaPerSecUSec=1s
+MemoryMax=536870912
+Id=docker-883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735.scope
+Description=libcontainer container 883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735
+--- 9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed ---
+MemoryCurrent=34611200
+TasksCurrent=8
+CPUQuotaPerSecUSec=500ms
+MemoryMax=134217728
+Id=docker-9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed.scope
+Description=libcontainer container 9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed
+--- ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462 ---
+MemoryCurrent=113180672
+TasksCurrent=6
+CPUQuotaPerSecUSec=500ms
+MemoryMax=536870912
+Id=docker-ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462.scope
+Description=libcontainer container ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462
+
+=== mountinfo (primeras capas/volumenes) ===
+--- PID 447140 ---
+578 505 0:54 / / rw,relatime - overlay overlay rw,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/217/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/212/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/211/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/48/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/47/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/46/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/45/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/44/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/43/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/42/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/218/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/218/work,nouserxattr
+603 578 8:1 /var/lib/docker/volumes/sonic-memory-card_static_data/_data /app/staticfiles rw,relatime master:1 - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+604 578 8:1 /var/lib/docker/containers/883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735/hostname /etc/hostname rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+605 578 8:1 /var/lib/docker/containers/883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735/hosts /etc/hosts rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+606 578 8:1 /var/lib/docker/containers/883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735/resolv.conf /etc/resolv.conf rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+--- PID 18732 ---
+445 414 0:52 / / rw,relatime - overlay overlay rw,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/51/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/21/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/20/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/19/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/18/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/17/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/16/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/15/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/14/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/13/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/12/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/11/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/10/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/52/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/52/work,nouserxattr
+454 445 8:1 /var/lib/docker/containers/ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462/hostname /etc/hostname rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+455 445 8:1 /var/lib/docker/containers/ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462/hosts /etc/hosts rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+456 445 8:1 /var/lib/docker/containers/ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462/resolv.conf /etc/resolv.conf rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+480 445 8:1 /var/lib/docker/volumes/sonic-memory-card_postgres_data/_data /var/lib/postgresql/data rw,relatime master:1 - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+--- PID 18934 ---
+583 548 0:56 / / rw,relatime - overlay overlay rw,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/55/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/8/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/56/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/56/work,nouserxattr
+592 583 8:1 /var/lib/docker/volumes/sonic-memory-card_caddy_config/_data /config rw,relatime master:1 - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+593 583 8:1 /var/lib/docker/volumes/sonic-memory-card_caddy_data/_data /data rw,relatime master:1 - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+594 583 8:1 /var/lib/docker/containers/9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed/hostname /etc/hostname rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+595 583 8:1 /var/lib/docker/containers/9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed/hosts /etc/hosts rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+596 583 8:1 /var/lib/docker/containers/9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed/resolv.conf /etc/resolv.conf rw,relatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+597 583 8:1 /var/lib/docker/volumes/sonic-memory-card_static_data/_data /srv/static ro,relatime master:1 - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+=== ip -d link (bridges/veths) ===
+2: enp0s6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+3: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default 
+12: br-33e7de460130: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+13: br-2537f9011361: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+14: veth17246e0@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-33e7de460130 state UP mode DEFAULT group default 
+    veth 
+17: veth2538d34@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-2537f9011361 state UP mode DEFAULT group default 
+    veth 
+190: vethdd0294c@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-33e7de460130 state UP mode DEFAULT group default 
+    veth 
+191: vethb1f0fb2@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-2537f9011361 state UP mode DEFAULT group default 
+    veth 
+
+=== bridge link ===
+14: veth17246e0@enp0s6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-33e7de460130 state forwarding priority 32 cost 2 
+17: veth2538d34@enp0s6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-2537f9011361 state forwarding priority 32 cost 2 
+190: vethdd0294c@enp0s6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-33e7de460130 state forwarding priority 32 cost 2 
+191: vethb1f0fb2@docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-2537f9011361 state forwarding priority 32 cost 2 
+
+=== interfaces por proceso (si se puede) ===
+--- 447140 gunicorn ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo: 1089472   18784    0    0    0     0          0         0  1089472   18784    0    0    0     0       0          0
+  eth0: 36706592   58431    0    0    0     0          0         0 15051871   67552    0    0    0     0       0          0
+  eth1: 4682394   36951    0    0    0     0          0         0 26724891   27483    0    0    0     0       0          0
+--- 18732 postgres ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0: 52045076  189997    0    0    0     0          0         0 68549772  174353    0    0    0     0       0          0
+--- 18934 caddy ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo: 1750028   29356    0    0    0     0          0         0  1750028   29356    0    0    0     0       0          0
+  eth0: 57557998  219062    0    0    0     0          0         0 254535573  231334    0    0    0     0       0          0

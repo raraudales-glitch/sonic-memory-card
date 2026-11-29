@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-11-28T13:28:07",
+  "peticion": "POST /partidas/nueva/",
+  "status": 201,
+  "body": {
+    "ok": true,
+    "partida": {
+      "id": "2103f874-5784-40a7-9dba-760b3749ffe6",
+      "dificultad": "DIFICIL",
+      "estado": "EN_CURSO",
+      "filas": 6,
+      "columnas": 6,
+      "cantidad_cartas": 36,
+      "tiempo": 210,
+      "fallos_maximos": 22,
+      "vista_previa": 0
+    }
+  },
+  "verificaciones": {
+    "contiene_orden": false,
+    "contiene_semilla": false,
+    "campos_partida": [
+      "cantidad_cartas",
+      "columnas",
+      "dificultad",
+      "estado",
+      "fallos_maximos",
+      "filas",
+      "id",
+      "tiempo",
+      "vista_previa"
+    ],
+    "cantidad_cartas": 36
+  },
+  "veredicto": "APROBADA"
+}

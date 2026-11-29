@@ -1,0 +1,74 @@
+=== ANTES ===
+usuarios=15
+personajes=18
+partidas=106
+movimientos=677
+partida_muestra:
+d8bc365b-f874-45ac-8b9c-75b6b6f8baba|EN_CURSO|0
+8393fa8f-6ed2-46d6-926c-5da9bf25d8cc|ABANDONADA|0
+21aa7a82-5230-48a7-ae0b-5cde598d635c|ABANDONADA|0
+=== VOLUMEN ===
+local     sonic-memory-card_postgres_data
+local     sonic-memory-card_static_data
+=== docker compose down (sin -v) ===
+ Container sonic-memory-card-proxy-1 Stopping 
+ Container sonic-memory-card-proxy-1 Stopped 
+ Container sonic-memory-card-proxy-1 Removing 
+ Container sonic-memory-card-proxy-1 Removed 
+ Container sonic-memory-card-web-1 Stopping 
+ Container sonic-memory-card-web-1 Stopped 
+ Container sonic-memory-card-web-1 Removing 
+ Container sonic-memory-card-web-1 Removed 
+ Container sonic-memory-card-db-1 Stopping 
+ Container sonic-memory-card-db-1 Stopped 
+ Container sonic-memory-card-db-1 Removing 
+ Container sonic-memory-card-db-1 Removed 
+ Network sonic-memory-card_frontend Removing 
+ Network sonic-memory-card_backend Removing 
+ Network sonic-memory-card_frontend Removed 
+ Network sonic-memory-card_backend Removed 
+
+=== volúmenes tras down ===
+local     sonic-memory-card_postgres_data
+local     sonic-memory-card_static_data
+
+=== docker compose up -d ===
+ Network sonic-memory-card_backend Creating 
+ Network sonic-memory-card_frontend Creating 
+ Network sonic-memory-card_backend Created 
+ Container sonic-memory-card-db-1 Creating 
+ Network sonic-memory-card_frontend Created 
+ Container sonic-memory-card-db-1 Created 
+ Container sonic-memory-card-web-1 Creating 
+ Container sonic-memory-card-web-1 Created 
+ Container sonic-memory-card-proxy-1 Creating 
+ Container sonic-memory-card-proxy-1 Created 
+ Container sonic-memory-card-db-1 Starting 
+ Container sonic-memory-card-db-1 Started 
+ Container sonic-memory-card-db-1 Waiting 
+ Container sonic-memory-card-db-1 Healthy 
+ Container sonic-memory-card-web-1 Starting 
+ Container sonic-memory-card-web-1 Started 
+ Container sonic-memory-card-proxy-1 Starting 
+ Container sonic-memory-card-proxy-1 Started 
+
+=== espera de salud ===
+intento 1: db=healthy
+
+=== docker compose ps ===
+NAME                        IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+sonic-memory-card-db-1      postgres:16             "docker-entrypoint.s…"   db        12 seconds ago   Up 11 seconds (healthy)   5432/tcp
+sonic-memory-card-proxy-1   caddy:2                 "caddy run --config …"   proxy     11 seconds ago   Up Less than a second     443/tcp, 2019/tcp, 443/udp, 0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+sonic-memory-card-web-1     sonic-memory-card-web   "sh -c 'python manag…"   web       11 seconds ago   Up Less than a second     8000/tcp
+
+=== DESPUÉS ===
+usuarios=15
+personajes=18
+partidas=106
+movimientos=677
+partida_muestra:
+d8bc365b-f874-45ac-8b9c-75b6b6f8baba|EN_CURSO|0
+
+=== salud ===
+GET /salud/ -> HTTP 200
+GET / -> HTTP 302

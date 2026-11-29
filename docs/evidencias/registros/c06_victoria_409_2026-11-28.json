@@ -1,0 +1,26 @@
+{
+  "partida_id": "9f2928bf-6b1c-4cec-8903-42165cac310f",
+  "vista_previa_status": 200,
+  "ultimo_volteo": {
+    "status": 200,
+    "estado": "GANADA",
+    "puntaje": 1730,
+    "parejas": 8
+  },
+  "accion_posterior": {
+    "status": 409,
+    "body": {
+      "ok": false,
+      "error": "La partida ya terminó",
+      "estado": "GANADA",
+      "tiempo_restante": 0,
+      "puntaje": 1730
+    }
+  },
+  "estado_posterior": {
+    "estado": "GANADA",
+    "secuencia": 16,
+    "puntaje": 1730
+  },
+  "veredicto": "APROBADA"
+}

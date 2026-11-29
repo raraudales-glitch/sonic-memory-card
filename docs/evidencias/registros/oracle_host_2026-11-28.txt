@@ -1,0 +1,171 @@
+### FECHA
+2026-11-29T00:19:59+00:00
+
+### IDENTIDAD
+gustavo
+sonic-memory-server
+ 00:19:59 up 7 days, 22:59,  2 users,  load average: 0.18, 0.13, 0.10
+
+### SISTEMA
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION="24.04.5 LTS (Noble Numbat)"
+Linux sonic-memory-server 7.0.0-1013-oracle #13~24.04.1-Ubuntu SMP PREEMPT Fri Sep 25 09:43:58 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+aarch64
+7.0.0-1013-oracle
+1
+64
+kvm
+
+### CPU
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  1
+On-line CPU(s) list:                     0
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      1
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+### MEMORIA
+               total        used        free      shared  buff/cache   available
+Mem:           5.8Gi       877Mi       626Mi        42Mi       4.5Gi       4.9Gi
+Swap:             0B          0B          0B
+MemTotal:        6043032 kB
+MemFree:          641072 kB
+MemAvailable:    5144252 kB
+Buffers:           93500 kB
+Cached:          4275704 kB
+
+### DISCO
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           591M  3.1M  588M   1% /run
+efivarfs        256K  3.5K  253K   2% /sys/firmware/efi/efivars
+/dev/sda1        45G  5.9G   39G  14% /
+tmpfs           2.9G     0  2.9G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/sda16      891M  186M  643M  23% /boot
+/dev/sda15       98M  6.4M   92M   7% /boot/efi
+tmpfs           591M   12K  591M   1% /run/user/1001
+tmpfs           591M   12K  591M   1% /run/user/1002
+NAME    MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0     7:0    0  49.1M  1 loop /snap/core18/3085
+loop1     7:1    0 105.1M  1 loop /snap/oracle-cloud-agent/138
+loop2     7:2    0  38.6M  1 loop /snap/snapd/28255
+loop3     7:3    0  27.9M  1 loop /snap/snapd/28331
+loop4     7:4    0  49.2M  1 loop /snap/core18/3269
+sda       8:0    0  46.6G  0 disk 
+├─sda1    8:1    0  45.6G  0 part /
+├─sda15   8:15   0    99M  0 part /boot/efi
+└─sda16 259:0    0   923M  0 part /boot
+
+### PROCESOS
+  18732 ocarun   postgres        postgres
+  18811 ocarun   postgres        postgres: checkpointer 
+  18812 ocarun   postgres        postgres: background writer 
+  18814 ocarun   postgres        postgres: walwriter 
+  18815 ocarun   postgres        postgres: autovacuum launcher 
+  18816 ocarun   postgres        postgres: logical replication launcher 
+  18934 root     caddy           caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+ 447140 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+ 447172 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+ 447173 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+ 447174 ocarun   gunicorn        /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile - --error-logfile -
+
+### PUERTOS
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:443       0.0.0.0:*          
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:80        0.0.0.0:*          
+LISTEN 0      4096            [::]:443          [::]:*          
+LISTEN 0      4096            [::]:22           [::]:*          
+LISTEN 0      4096            [::]:111          [::]:*          
+LISTEN 0      4096            [::]:80           [::]:*          
+
+### REDES
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s6           UP             10.0.0.80/24 metric 100 fe80::17ff:fe02:600b/64 
+docker0          DOWN           172.17.0.1/16 fe80::7c50:3dff:fe43:3d2d/64 
+br-33e7de460130  UP             172.18.0.1/16 fe80::8c96:8bff:fec0:b74b/64 
+br-2537f9011361  UP             172.19.0.1/16 fe80::8c4a:35ff:fed8:a32/64 
+veth17246e0@if2  UP             fe80::3463:1dff:fe93:75e6/64 
+veth2538d34@if2  UP             fe80::b429:3eff:fe97:f170/64 
+vethdd0294c@if2  UP             fe80::740c:8cff:fe91:99a4/64 
+vethb1f0fb2@if3  UP             fe80::f0ef:83ff:fe39:67f8/64 
+default via 10.0.0.1 dev enp0s6 proto dhcp src 10.0.0.80 metric 100 
+10.0.0.0/24 dev enp0s6 proto kernel scope link src 10.0.0.80 metric 100 
+10.0.0.1 dev enp0s6 proto dhcp scope link src 10.0.0.80 metric 100 
+169.254.0.0/16 dev enp0s6 proto dhcp scope link src 10.0.0.80 metric 100 
+169.254.169.254 dev enp0s6 proto dhcp scope link src 10.0.0.80 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-33e7de460130 proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-2537f9011361 proto kernel scope link src 172.19.0.1 
+
+### CARGA
+0.18 0.13 0.10 1/342 1532392
+some avg10=0.35 avg60=0.72 avg300=0.75 total=6247460562
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=268781
+full avg10=0.00 avg60=0.00 avg300=0.00 total=170581
+
+### CGROUPS
+--- web (883d4d410a0ab30cc12f12d6cb38df567a1dbf668502260cd10c68e05f1b2735) ---
+cpu.max: 100000 100000
+memory.max: 536870912
+memory.current: 165797888
+memory.peak: 166297600
+pids.current: 4
+usage_usec 108460190
+user_usec 86077885
+system_usec 22382304
+nice_usec 0
+--- proxy (9a0988a945a219e7b819c1815791983b3a675d41a06a92d3b9b8d85829124eed) ---
+cpu.max: 50000 100000
+memory.max: 134217728
+memory.current: 34611200
+memory.peak: 43896832
+pids.current: 8
+usage_usec 42777521
+user_usec 33745368
+system_usec 9032152
+nice_usec 0
+--- db (ee4c22190c67b3c448b09a68a3b82a7a79daff356cc0c4c8047010c9ce7a5462) ---
+cpu.max: 50000 100000
+memory.max: 536870912
+memory.current: 113180672
+memory.peak: 130883584
+pids.current: 6
+usage_usec 3859604546
+user_usec 2504995818
+system_usec 1354608727
+nice_usec 0
