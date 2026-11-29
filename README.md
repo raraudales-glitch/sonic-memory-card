@@ -14,7 +14,7 @@
 | **Raúl Andrés Raudales García** | **202510010696** | Jugabilidad y funciones principales de Sonic Memory Card. |
 | **Gustavo Adolfo Siu Márquez** | **200710510076** | El 28 de noviembre de 2026 incorporó la matriz de pruebas M1–M6 y C01–C17, capturas y registros de QA, además de mediciones reales de CPU, RAM, cgroups y carga del servidor Oracle. Aportes identificados en los commits [`a7cb55c`](https://github.com/raraudales-glitch/sonic-memory-card/commit/a7cb55c) y [`aa44269`](https://github.com/raraudales-glitch/sonic-memory-card/commit/aa44269), fusionados mediante el PR #2. |
 | **Astrid Lizbeth Castellanos Pineda** | **202410010300** | Entre el 26 y el 27 de noviembre de 2026 organizó capturas y evidencias del juego, documentó los casos M1–M6 y actualizó el README. Aportes identificados en los commits [`98e38f2`](https://github.com/raraudales-glitch/sonic-memory-card/commit/98e38f2), [`a9398fc`](https://github.com/raraudales-glitch/sonic-memory-card/commit/a9398fc) y [`b823b6f`](https://github.com/raraudales-glitch/sonic-memory-card/commit/b823b6f). |
-| **[Stanley Lemuel Goff Sterbroock](https://uthedu.instructure.com/courses/36342/users/27872)** | No proporcionado | Recomendación de la plataforma de servidor, pruebas del juego y sugerencias de modificaciones. |
+| **Stanley Lemuel Goff Sterbroock**| **202410060287** | Recomendación de la plataforma de servidor, pruebas del juego y sugerencias de modificaciones. |
 
 Las responsabilidades de Raúl y Stanley se registran según lo indicado por el equipo; las contribuciones de Gustavo y Astrid incluyen referencias a los commits identificados. La [bitácora de uso de IA](docs/BITACORA-USO-IA.md) explica las consultas realizadas durante el desarrollo.
 
