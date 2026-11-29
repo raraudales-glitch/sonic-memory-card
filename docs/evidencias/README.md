@@ -8,6 +8,7 @@ Este directorio reúne las capturas y registros del proyecto. Las evidencias del
 |---|---|
 | [`MATRIZ-PRUEBAS.md`](MATRIZ-PRUEBAS.md) | Matriz M1–M6 y C01–C17: procedimiento, resultado esperado, resultado obtenido, estado y corrección. |
 | [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](EVIDENCIAS-ARQUITECTURA-RECURSOS.md) | Tabla 7.1, CPU, RAM, disco, kernel compartido, imágenes, procesos, redes, volúmenes, cgroups, prueba de carga y suite. |
+| [`EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md`](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md) | Tres capturas del servidor Oracle: imágenes e historial, contenedores y procesos, redes, volúmenes y `docker stats`; incluye resumen de `docker network inspect`. |
 
 ## Resumen de la ejecución del 28 de noviembre
 
@@ -20,7 +21,7 @@ Este directorio reúne las capturas y registros del proyecto. Las evidencias del
 - **Entorno local:** `http://localhost:8081` con Django, Gunicorn, PostgreSQL 16 y Caddy.
 - **Sitio público:** C02 (login/logout) y C16 (HTTPS y `/salud/`), además de comprobaciones de solo lectura.
 - **Pruebas destructivas:** C15 (`down`/`up -d`) y C17 (`pg_dump`/`pg_restore`) se hicieron en local para no afectar Oracle.
-- **Oracle:** SSH disponible como `gustavo`. Se midieron host, cgroups, red y carga real. Faltan solo los comandos que requieren `sudo`/Docker (`images`, `history`, `ps`, `top`, `network`, `volumes`, `exec`) y el C17 de producción con `scp`.
+- **Oracle:** la sesión inicial de Gustavo, sin permisos Docker, aportó host, cgroups y carga real. Posteriormente, desde una cuenta `ubuntu` autorizada para usar `sudo`, se obtuvieron imágenes, historial, servicios, procesos, redes, volúmenes y estadísticas de Docker ([capturas](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md)). El respaldo externo de C17 mediante `scp` sigue pendiente.
 
 ## Oracle producción (28/29 nov)
 
@@ -77,11 +78,10 @@ Las capturas del 26 de noviembre (`01-login.jpg` … `17-movil-tablero.jpg`) se 
 | [`registros/https_c16_2026-11-28.txt`](registros/https_c16_2026-11-28.txt) | Redirección HTTP → HTTPS, certificado y `/salud/`. |
 | [`registros/respaldo_restauracion_c17_2026-11-28.txt`](registros/respaldo_restauracion_c17_2026-11-28.txt) | `pg_dump`, borrado de la marca y `pg_restore` en una base aislada. |
 
-## Pendiente de host
+## Pendiente de host y respaldo externo
 
-Quedan pendientes solo las operaciones que requieren `sudo` o pertenecer al grupo `docker`:
+Ya se ejecutaron y documentaron `docker images`, `docker history`, `docker compose ps/top`, `docker network ls/inspect`, `docker volume ls` y `docker stats --no-stream` con una cuenta autorizada. Las capturas se conservaron en [el registro de Docker de Oracle](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md).
 
-- `docker images`, `docker history`, `docker compose ps`, `docker compose top`, `docker network inspect`, `docker volume ls` y `docker compose exec web uname -r`.
-- `pg_dump` de la base de producción y la copia externa por `scp` de C17.
+Falta verificar la **copia externa y su integridad** (subprueba C17-b): respaldo `pg_dump` de producción, descarga `scp` a otro equipo y comparación de hash. También puede repetirse la comprobación complementaria `docker compose exec -T web uname -r` para contrastar explícitamente el kernel del host y del contenedor; no aparece entre las capturas aportadas.
 
-El host, los cgroups, la red, los volúmenes montados y la carga real ya están medidos y enlazados arriba. Los comandos exactos para lo pendiente están en [`EVIDENCIAS-ARQUITECTURA-RECURSOS.md`](EVIDENCIAS-ARQUITECTURA-RECURSOS.md), sección 4, y en [`MATRIZ-PRUEBAS.md`](MATRIZ-PRUEBAS.md), fila C17-b.
+La restauración aislada C17 realizada en la instalación local ya está aprobada. El detalle de la subprueba externa está en [`MATRIZ-PRUEBAS.md`](MATRIZ-PRUEBAS.md), fila C17-b.

@@ -4,7 +4,7 @@
 **Entornos:** instalación local con Docker Compose sobre CachyOS (kernel 7.3.5) y **servidor Oracle** Ubuntu 24.04 (aarch64, 1 vCPU), accesible por SSH como usuario `gustavo`.
 **Salidas crudas:** [local](registros/arquitectura_recursos_2026-11-28.txt) · [host Oracle](registros/oracle_host_2026-11-28.txt) · [contenedores Oracle](registros/oracle_contenedores_2026-11-28.txt) · [carga Oracle](registros/oracle_carga_ab_2026-11-28.txt)
 
-> **Alcance y limitación honesta.** Se ejecutaron en Oracle, por SSH: `uname`, `lscpu`, `free`, `df`, `ps`, puertos, redes, cgroups, montajes/volúmenes y la carga real con `ab` + muestreo de cgroups. **No** se pudieron ejecutar `docker images`, `docker history`, `docker compose ps/top`, `docker network inspect`, `docker volume ls` ni `docker compose exec`, porque el usuario `gustavo` no pertenece al grupo `docker` y no dispone de `sudo` no interactivo. Esas filas se sustituyen por evidencia directa de `/proc`, `/sys/fs/cgroup`, `ip`, `ss` y `ps`, y quedan marcadas como pendientes de `sudo`. El respaldo/restauración de C17 se ejecutó en local; en producción sigue pendiente por falta de credenciales de la base y de un destino `scp`. No se inventaron datos.
+> **Alcance y evolución de la evidencia.** En la sesión inicial de Gustavo se verificaron por SSH `uname`, `lscpu`, `free`, `df`, `ps`, puertos, redes, cgroups, montajes/volúmenes y carga real con `ab`; su cuenta no tenía acceso al socket Docker ni `sudo`. Posteriormente se aportaron capturas y salida de `docker images`, `docker history`, `docker compose ps/top`, `docker network inspect`, `docker volume ls` y `docker stats`, obtenidas desde la cuenta `ubuntu` con `sudo` en Oracle ([registro actualizado](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md)). La copia externa de producción de C17 continúa pendiente. Se distinguen las mediciones locales de las de Oracle.
 
 ## 1. Tabla 7.1 — Resumen de la evidencia recolectada (local)
 
@@ -13,9 +13,9 @@
 | 1 | Arquitectura del procesador | `uname -m` · `lscpu` | `x86_64`; Intel Core i7-7500U; 4 CPU lógicas (2 núcleos × 2 hilos); VT-x; caché L3 4 MiB | ISA x86_64, 4 vCPU visibles, virtualización VT-x. Es el host local. | Local ejecutado · Oracle ejecutado (1.7) |
 | 2 | RAM y almacenamiento | `free -h` · `df -h` | 23 GiB de RAM (18 GiB disponibles); `/` con 891 G, 25 G usados (3 %); `/home` en la misma partición | Hay memoria y disco de sobra para la pila local. | Local ejecutado · Oracle ejecutado (1.7) |
 | 3 | Kernel compartido | `uname -r` · `docker compose exec web uname -r` · `nproc` | Host y contenedor: `7.3.5-2-cachyos`; `nproc=4` en ambos; `/proc/1/cgroup` = `0::/` | El contenedor comparte el kernel del host; solo se aísla con namespaces y cgroups. | Local ejecutado · Oracle: kernel del host verificado; `docker exec` pendiente de sudo |
-| 4 | Imagen, contenedor y VM | `docker images` · `docker compose ps` · `docker history` | `sonic-memory-card-web:latest` 315 MB (89 MB de contenido); `postgres:16` 664 MB; `caddy:2` 93,5 MB. `web`, `db` y `proxy` arriba; solo `proxy` publica `0.0.0.0:8081->80/tcp` | La aplicación corre en un contenedor sobre el kernel del host; la base y el web no exponen puertos al exterior. | Local completo · Oracle parcial (imágenes/history pendientes) |
+| 4 | Imagen, contenedor y VM | `docker images` · `docker compose ps` · `docker history` | **Local:** `sonic-memory-card-web:latest` 315 MB (89 MB de contenido); `postgres:16` 664 MB; `caddy:2` 93,5 MB. **Oracle:** mismos servicios activos, imagen web 343 MB (84 MB de contenido) según su captura | La aplicación corre en contenedores; la base y el web no publican puertos al exterior. | Local completo · Oracle completado después con `sudo` ([capturas](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md)) |
 | 5 | Procesos aislados | `docker compose top web` · `ps aux \| grep [g]unicorn` | 4 procesos Gunicorn dentro de `web` (1 maestro + 3 workers); en el host se ven con UID 999 y sus propios PIDs | Gunicorn está aislado dentro del contenedor, pero comparte la tabla de procesos del kernel y el CPU del host. | Local ejecutado · Oracle ejecutado vía `ps` (1.7) |
-| 6 | Redes, puertos y volúmenes | `docker network inspect` · `docker volume ls` | `frontend`: bridge, `Internal=false`; `backend`: bridge, `Internal=true`. `db` solo en `backend` y sin puertos publicados; `web` en ambas; `proxy` en `frontend`. Volúmenes `sonic-memory-card_postgres_data` y `sonic-memory-card_static_data` | La base de datos queda en una red interna sin acceso directo desde el host; solo Caddy publica el 8081 local (80/443 en producción). | Local completo · Oracle parcial (red/volúmenes vía `/proc`; `docker inspect` pendiente) |
+| 6 | Redes, puertos y volúmenes | `docker network inspect` · `docker volume ls` | `frontend`: bridge, `Internal=false`; `backend`: bridge, `Internal=true`. `db` solo en `backend` y sin puertos publicados; `web` en ambas; `proxy` en `frontend`. En Oracle se confirmaron los cuatro volúmenes de Compose | La base de datos queda en una red interna sin exposición directa; Caddy publica 8081 local y 80/443 en producción. | Local completo · Oracle completado después con `sudo` ([capturas](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md)) |
 | 7 | Consumo y límites (cgroups) | `docker stats --no-stream` · `docker inspect` | Reposo: web 0,01 % CPU / 155,1 MiB de 512 MiB; db 0,00 % / 39,0 MiB de 512 MiB; proxy 0,00 % / 20,1 MiB de 128 MiB. Límites: web 1,0 CPU y 512 MiB; db 0,5 CPU y 512 MiB; proxy 0,5 CPU y 128 MiB | Los límites de `deploy.resources` se aplican como `NanoCpus` y `Memory` en el cgroup de cada contenedor. | Local ejecutado · Oracle ejecutado vía cgroups (1.7 y 2.6) |
 
 ### 1.1. Detalle de CPU y memoria
@@ -201,7 +201,7 @@ Los montajes se obtuvieron de `/proc/<pid>/mountinfo`; también se ven las capas
 
 **Explicación.** `web` tiene dos interfaces porque está conectado a las dos redes (`frontend` y `backend`); `db` solo tiene una (la interna) y `proxy` solo una (la pública). El puerto de PostgreSQL no está publicado en el host. Es la misma topología que el `docker-compose.yml` local, comprobada aquí sin `docker network inspect` mediante `/proc/<pid>/net/dev`, `ip` y `ss`.
 
-#### 1.7.5. Lo que no se pudo ejecutar en Oracle
+#### 1.7.5. Comandos que no pudo ejecutar la sesión inicial de Gustavo
 
 Estos comandos requieren pertenecer al grupo `docker` o usar `sudo`, y `gustavo` no tiene ninguno de los dos:
 
@@ -215,7 +215,7 @@ docker volume ls
 docker compose exec web uname -r
 ```
 
-Se sustituyeron por: `ps` (procesos y workers), cgroups (límites y consumo), `mountinfo` (volúmenes), `ip`/`/proc/<pid>/net/dev` (redes) y `ss` (puertos). Las imágenes y el historial de capas quedan pendientes de `sudo`; no se inventaron nombres ni tamaños de imágenes de Oracle.
+Se sustituyeron inicialmente por: `ps` (procesos y workers), cgroups (límites y consumo), `mountinfo` (volúmenes), `ip`/`/proc/<pid>/net/dev` (redes) y `ss` (puertos). **Actualización:** un acceso autorizado al mismo servidor (`ubuntu` con `sudo`) permitió completar las evidencias de Docker; ver [registro y capturas](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md). No consta en esas capturas la comprobación complementaria `docker compose exec web uname -r`.
 
 ## 2. Prueba de carga de la Sección 7.2
 
@@ -321,9 +321,9 @@ Destroying test database for alias 'default'...
 
 **Explicación.** Se ejecutaron 53 pruebas: 49 pasaron y 4 se omitieron, sin fallos. Las 4 omitidas son las pruebas de navegador/táctil de `memory/test_tablero_tactil.py`, que requieren la variable `CHROMIUM_BIN` y un Chromium dentro del contenedor `web`; no son fallos de la aplicación. Esas interacciones se cubrieron con Playwright en C09 (recarga/reapertura), C12 (audio) y C13 (360 px y panel móvil). La prueba de concurrencia con `select_for_update` sí se ejecutó y pasó al correrla de forma individual en PostgreSQL. Salida completa: [`registros/pruebas-automatizadas_2026-11-28.txt`](registros/pruebas-automatizadas_2026-11-28.txt).
 
-## 4. Pendientes que requieren `sudo`/Docker o credenciales de la base
+## 4. Comandos de Docker completados y respaldo externo pendiente
 
-El host Oracle ya se midió por SSH como `gustavo` (sección 1.7) y la carga real con cgroups está en la sección 2.6. Quedan pendientes solo las operaciones que necesitan el socket de Docker o `sudo`, más el respaldo de producción de C17:
+El host Oracle se midió primero por SSH como `gustavo` (sección 1.7) y la carga real con cgroups está en la sección 2.6. Posteriormente se ejecutaron con `sudo` las siguientes comprobaciones de Docker, registradas en [tres capturas y la inspección textual de redes](EVIDENCIAS-DOCKER-ORACLE-2026-11-28.md):
 
 - `docker images`
 - `docker compose ps`
@@ -331,10 +331,11 @@ El host Oracle ya se midió por SSH como `gustavo` (sección 1.7) y la carga rea
 - `docker compose top web`
 - `docker network inspect <frontend> <backend>`
 - `docker volume ls`
-- `docker compose exec web uname -r`
-- `pg_dump` de producción, `scp` externo y `pg_restore` de C17
+- `docker stats --no-stream`
 
-Con `sudo`, o con `gustavo` agregado al grupo `docker` y una sesión nueva:
+La comprobación adicional `docker compose exec -T web uname -r` no se muestra en las capturas aportadas. La obtención y verificación de una **copia externa** mediante `pg_dump` y `scp` de producción (C17-b) continúa pendiente.
+
+Para reproducir las verificaciones con una cuenta autorizada a usar `sudo`:
 
 ```bash
 cd /home/ubuntu/sonic-memory-card
