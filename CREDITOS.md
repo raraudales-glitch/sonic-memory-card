@@ -266,33 +266,24 @@ Sonic Memory Card es un trabajo universitario no comercial que desarrollamos con
 Mantendremos este documento actualizado conforme integremos los recursos definitivos al proyecto.
 ---
 
-## 8. Condiciones de uso y restricciones
+## 8. Licencias individuales de los recursos
 
-Sonic Memory Card es un proyecto universitario gratuito,
-desarrollado con fines educativos, recreativos y no comerciales.
+Los recursos graficos y sonoros utilizados en este proyecto
+podran emplearse gratuitamente cuando sus respectivas licencias
+o autorizaciones individuales asi lo permitan.
 
-Los recursos propios desarrollados por nuestro equipo son de
-uso gratuito, personal y educativo, siempre que se respeten
-las siguientes condiciones:
+Se respetaran las siguientes condiciones cuando correspondan
+a la licencia de cada recurso:
 
-- Se prohibe la venta y comercializacion no autorizada.
-- Se prohibe la redistribucion sin autorizacion.
-- Se prohibe su uso para promover discursos de odio.
-- Se prohibe su uso con fines discriminatorios, violentos o de acoso.
-- Se deben respetar los creditos y la autoria original.
-- No se permite atribuirse la propiedad de recursos de terceros.
-- No se permite utilizar el proyecto para actividades ilicitas.
+- No vender ni comercializar los recursos originales.
+- No redistribuir los archivos sin autorizacion.
+- No utilizar los recursos para promover discursos de odio.
+- No utilizar los recursos con fines discriminatorios.
+- Respetar los derechos y creditos de los autores originales.
 
-Los personajes, ilustraciones, composiciones musicales y efectos
-de sonido pertenecientes a terceros conservan sus respectivas
-licencias y derechos de propiedad intelectual.
+Cada imagen, ilustracion, composicion musical y efecto de
+sonido conserva su licencia individual y pertenece a su
+respectivo titular de derechos.
 
-La gratuidad del proyecto no implica que todos sus recursos
-sean de dominio publico o tengan una licencia libre.
-
-Sonic Memory Card es un proyecto independiente de caracter
-academico, sin afiliacion oficial, patrocinio ni respaldo de SEGA.
-
-Todos los derechos de los recursos de terceros pertenecen
-a sus respectivos titulares.
-
+Los recursos cuya licencia no haya sido confirmada quedan
+sujetos a verificacion y autorizacion de sus titulares.
