@@ -633,3 +633,21 @@ de GitHub y no pueden distinguirse individualmente.
 
 Para mayor información, consultar el documento
 [APORTES-STANLEY.md](docs/evidencias/APORTES-STANLEY.md).
+
+## Usuario de prueba para evaluacion academica
+
+- Usuario: `DOCENTEPRUEBA12`
+- Rol: Jugador normal.
+- URL: https://159-54-142-136.sslip.io/
+- Inicio de sesion comprobado el 6 de diciembre de 2026.
+- La contrasena se entrega al docente por un canal privado.
+
+
+## Usuario de prueba para evaluacion academica
+
+- Usuario: `DOCENTEPRUEBA12`
+- Rol: Jugador normal.
+- URL: https://159-54-142-136.sslip.io/
+- Inicio de sesion comprobado el 6 de diciembre de 2026.
+- La contrasena se entrega al docente por un canal privado.
+
