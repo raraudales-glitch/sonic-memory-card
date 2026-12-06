@@ -2,7 +2,7 @@
 
 **Proyecto:** Sonic Memory Card  
 **Universidad:** Universidad Tecnológica de Honduras (UTH)  
-**Periodo documentado:** noviembre de 2026  
+**Periodo documentado:** noviembre y diciembre de 2026  
 **Herramienta consultada:** ChatGPT (OpenAI)
 
 ## Propósito
@@ -35,3 +35,32 @@ El uso de ChatGPT no equivale a una certificación automática del funcionamient
 - [Registros de pruebas](evidencias/registros/).
 
 **Estado de esta bitácora:** documentada. La revisión y entrega del informe académico completo se mantienen como actividades independientes.
+
+---
+
+## Actualizacion del 6 de diciembre de 2026
+
+| Consulta a ChatGPT | Actividad realizada | Resultado |
+|---|---|---|
+| Verificacion HTTPS | Comprobacion del acceso publico y redireccion HTTP a HTTPS | Verificado |
+| Usuario de evaluacion | Orientacion para crear una cuenta sin permisos administrativos | Inicio de sesion comprobado |
+| Respaldo PostgreSQL | Generacion de una copia mediante pg_dump | Respaldo generado |
+| Transferencia externa | Descarga del respaldo mediante SCP desde Oracle hacia Windows | Transferencia completada |
+| Integridad de archivos | Comparacion SHA-256 entre Oracle y Windows | Hashes identicos |
+| Evidencias fotograficas | Incorporacion de capturas reales al repositorio | Evidencia publicada |
+| Documentacion tecnica | Actualizacion del README y matriz C17 | Actualizacion confirmada por el equipo |
+| Licencias individuales | Revision de condiciones de uso de recursos graficos y sonoros | Condiciones documentadas; licencias pendientes de verificacion individual |
+| Control de versiones | Orientacion para realizar commits y publicar cambios | Cambios publicados en GitHub |
+
+### Evidencia del respaldo externo
+
+- [Documento C17](evidencias/C17-RESPALDO-EXTERNO.md).
+- [Captura original](evidencias/C17-RESPALDO-EXTERNO.png).
+
+La inteligencia artificial proporciono instrucciones y apoyo
+tecnico. Los comandos fueron ejecutados por el equipo y los
+resultados se comprobaron mediante registros reales.
+
+No se eliminaron usuarios, partidas ni estadisticas durante
+el procedimiento de respaldo.
+
