@@ -21,5 +21,4 @@ Por esta razón, las contribuciones realizadas desde dicha cuenta
 aparecen agrupadas en el historial de GitHub.
 
 Este documento fue incorporado por Raúl para dejar constancia
-del trabajo colaborativo. Queda pendiente la confirmación
-individual de Stanley desde su propia cuenta.
+del trabajo colaborativo.
