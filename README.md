@@ -641,3 +641,13 @@ Para mayor información, consultar el documento
 - URL: https://159-54-142-136.sslip.io/
 - Inicio de sesion comprobado el 6 de diciembre de 2026.
 - La contrasena se entrega al docente por un canal privado.
+
+
+## Credenciales de evaluacion docente
+
+- URL: https://159-54-142-136.sslip.io/
+- Usuario: DOCENTE_UTH
+- Contraseña: DOCENTEPRUEBA12
+- Rol: Jugador sin permisos administrativos.
+
+Cuenta destinada a la evaluacion academica del proyecto.
