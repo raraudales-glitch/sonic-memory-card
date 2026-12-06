@@ -651,3 +651,23 @@ Para mayor información, consultar el documento
 - Rol: Jugador sin permisos administrativos.
 
 Cuenta destinada a la evaluacion academica del proyecto.
+
+## Condiciones de uso de los recursos individuales
+
+Los recursos graficos, ilustraciones, musica y efectos de
+sonido se destinan al uso gratuito, personal y educativo,
+respetando las siguientes condiciones:
+
+- No utilizarlos con fines lucrativos.
+- No venderlos ni comercializarlos.
+- No redistribuirlos sin autorizacion.
+- No utilizarlos para promover discursos de odio.
+- No utilizarlos con fines discriminatorios o actividades indebidas.
+- Respetar la autoria y los creditos correspondientes.
+
+Estas condiciones respetan las licencias originales de
+cada recurso y los derechos de sus respectivos autores.
+
+Para consultar las atribuciones individuales, revisar
+[CREDITOS.md](CREDITOS.md).
+
