@@ -264,3 +264,35 @@ La temática de Sonic nos permite dar una identidad visual y musical a nuestro j
 Sonic Memory Card es un trabajo universitario no comercial que desarrollamos con el propósito de aplicar los conocimientos adquiridos en la asignatura de Arquitectura de Computadoras.
 
 Mantendremos este documento actualizado conforme integremos los recursos definitivos al proyecto.
+---
+
+## 8. Condiciones de uso y restricciones
+
+Sonic Memory Card es un proyecto universitario gratuito,
+desarrollado con fines educativos, recreativos y no comerciales.
+
+Los recursos propios desarrollados por nuestro equipo son de
+uso gratuito, personal y educativo, siempre que se respeten
+las siguientes condiciones:
+
+- Se prohibe la venta y comercializacion no autorizada.
+- Se prohibe la redistribucion sin autorizacion.
+- Se prohibe su uso para promover discursos de odio.
+- Se prohibe su uso con fines discriminatorios, violentos o de acoso.
+- Se deben respetar los creditos y la autoria original.
+- No se permite atribuirse la propiedad de recursos de terceros.
+- No se permite utilizar el proyecto para actividades ilicitas.
+
+Los personajes, ilustraciones, composiciones musicales y efectos
+de sonido pertenecientes a terceros conservan sus respectivas
+licencias y derechos de propiedad intelectual.
+
+La gratuidad del proyecto no implica que todos sus recursos
+sean de dominio publico o tengan una licencia libre.
+
+Sonic Memory Card es un proyecto independiente de caracter
+academico, sin afiliacion oficial, patrocinio ni respaldo de SEGA.
+
+Todos los derechos de los recursos de terceros pertenecen
+a sus respectivos titulares.
+
