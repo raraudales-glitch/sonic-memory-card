@@ -1,4 +1,4 @@
-# Sonic Memory Card
+﻿# Sonic Memory Card
 
 **Proyecto 1: Memory Game (emparejamiento de cartas)**  
 **Asignatura:** Arquitectura de Computadoras  
@@ -641,13 +641,3 @@ Para mayor información, consultar el documento
 - URL: https://159-54-142-136.sslip.io/
 - Inicio de sesion comprobado el 6 de diciembre de 2026.
 - La contrasena se entrega al docente por un canal privado.
-
-
-## Usuario de prueba para evaluacion academica
-
-- Usuario: `DOCENTEPRUEBA12`
-- Rol: Jugador normal.
-- URL: https://159-54-142-136.sslip.io/
-- Inicio de sesion comprobado el 6 de diciembre de 2026.
-- La contrasena se entrega al docente por un canal privado.
-
