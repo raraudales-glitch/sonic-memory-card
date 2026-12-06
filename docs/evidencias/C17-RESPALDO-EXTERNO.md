@@ -34,3 +34,9 @@ No se eliminaron usuarios, partidas ni estadisticas.
 No se detuvo el servicio ni se restauro sobre produccion.
 La verificacion de integridad no sustituye una prueba
 completa de restauracion.
+
+## Evidencia fotografica
+
+Captura real de la transferencia SCP y la verificacion SHA-256 entre Oracle Cloud y Windows.
+
+![Respaldo externo verificado correctamente](C17-RESPALDO-EXTERNO.png)
