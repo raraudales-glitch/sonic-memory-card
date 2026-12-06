@@ -1,4 +1,4 @@
-﻿# Sonic Memory Card
+# Sonic Memory Card
 
 **Proyecto 1: Memory Game (emparejamiento de cartas)**  
 **Asignatura:** Arquitectura de Computadoras  
@@ -636,7 +636,7 @@ Para mayor información, consultar el documento
 
 ## Usuario de prueba para evaluacion academica
 
-- Usuario: `DOCENTEPRUEBA12`
+- Usuario: `DOCENTE_UTH`
 - Rol: Jugador normal.
 - URL: https://159-54-142-136.sslip.io/
 - Inicio de sesion comprobado el 6 de diciembre de 2026.
