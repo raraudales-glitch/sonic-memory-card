@@ -622,3 +622,14 @@ Sonic Memory Card es un proyecto académico **no oficial** inspirado en el unive
 ---
 
 **Universidad Tecnológica de Honduras · Arquitectura de Computadoras · Proyecto Sonic Memory Card**
+
+## Aclaración sobre las contribuciones del equipo
+
+Raúl Andrés Raudales García y Stanley Lemuel Goff Sterbroock
+trabajaron conjuntamente utilizando la cuenta `raraudales-glitch`.
+
+Por ello, sus contribuciones aparecen agrupadas en el historial
+de GitHub y no pueden distinguirse individualmente.
+
+Para mayor información, consultar el documento
+[APORTES-STANLEY.md](docs/evidencias/APORTES-STANLEY.md).
